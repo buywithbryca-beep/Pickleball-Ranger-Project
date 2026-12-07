@@ -77,6 +77,17 @@ export function extractContact(
   return { name, phone, ...(email && isValidEmail(email) ? { email } : {}) };
 }
 
+/** Card introductions may contain notes after the number; keep those in message, not name. */
+export function extractCardIntroduction(text: string): ContactDraft | null {
+  if (typeof text !== "string" || text.length > 20_000) return null;
+  const matches = findPhoneNumbersInText(text, { defaultCountry: "CA" });
+  if (matches.length !== 1) return null;
+  const complete = extractContact(text);
+  const leading = extractContact(text.slice(0, matches[0].endsAt));
+  if (!leading) return complete; // Phone-first introductions remain editable best effort.
+  return { ...leading, ...(complete?.email ? { email: complete.email } : {}) };
+}
+
 function unescapeVCard(value: string): string {
   return value.replace(/\\([nN,;\\])/g, (_, escaped: string) =>
     /n/i.test(escaped) ? "\n" : escaped,

@@ -1,409 +1,273 @@
 @font-face {
-  font-family: "Card Didot";
-  src: url("/fonts/gfs-didot.otf") format("opentype");
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
   font-family: "Card Lato";
   src: url("/fonts/lato-regular.ttf") format("truetype");
-  font-style: normal;
   font-weight: 400;
+  font-style: normal;
   font-display: swap;
 }
 body.mobile-card-open {
   overflow: hidden;
-  background: #172c37;
+  overscroll-behavior: none;
+  background: #203441;
 }
 .mobile-card-stage {
-  min-height: 100svh;
-  min-height: 100dvh;
-  background: #172c37;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.mobile-card {
+  width: 100%;
   height: 100svh;
   height: 100dvh;
-  width: 100%;
-  max-width: 480px;
-  position: relative;
-  isolation: isolate;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
   overflow: hidden;
   background: #203441;
-  color: #f8f6ef;
-  font-family: "Card Lato", Arial, sans-serif;
-  box-shadow: 0 16px 90px #0004;
 }
-.mobile-card-foundation {
+.mobile-card {
+  position: relative;
+  width: min(
+    100%,
+    calc(
+      (100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 9 / 16
+    )
+  );
+  width: min(
+    100%,
+    calc(
+      (100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)) * 9 / 16
+    )
+  );
+  max-width: 480px;
+  aspect-ratio: 9 / 16;
+  isolation: isolate;
+  background: #203441;
+  color: #f5f3ee;
+  font-family: "Card Lato", Arial, sans-serif;
+}
+.card-accessible {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.approved-card-art,
+.approved-card-animation {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.approved-card-animation {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+.approved-card-animation.playing {
+  visibility: visible;
+}
+.approved-card-skip {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: right center;
-  z-index: -2;
-  pointer-events: none;
-}
-.mobile-card-qr {
-  position: absolute;
-  top: max(16px, env(safe-area-inset-top));
-  right: 16px;
-  width: 44px;
-  height: 44px;
-  background: transparent;
-  color: #203441;
-  display: grid;
-  place-items: center;
-  z-index: 5;
+  border: 0;
   padding: 0;
+  z-index: 1;
+  background: transparent;
 }
-.mobile-card-photo {
+.approved-card-live-controls {
   position: absolute;
-  left: -13%;
-  top: 13%;
-  width: 77%;
-  height: 57%;
-  mask-image: linear-gradient(to right, #000 0%, #000 64%, transparent 100%);
-  -webkit-mask-image: linear-gradient(
-    to right,
-    #000 0%,
-    #000 64%,
-    transparent 100%
-  );
-  z-index: -1;
+  inset: 0;
+  z-index: 2;
   pointer-events: none;
 }
-.mobile-card-photo img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: 51% 10%;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 5%,
-    #000 65%,
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000 5%,
-    #000 65%,
-    transparent 100%
-  );
-}
-.mobile-card-identity {
+.card-hotspot {
   position: absolute;
-  left: 47%;
-  right: 3%;
-  top: 28.5%;
-  color: #203441;
-  text-align: left;
-}
-.mobile-card-identity h1 {
-  font-family: "Card Didot", Georgia, serif;
-  font-size: clamp(35px, 11.3vw, 54px);
-  line-height: 0.99;
-  letter-spacing: -1.5px;
-  font-weight: 400;
-  margin: 0;
-}
-.mobile-card-identity > p {
-  font-size: 10px;
-  letter-spacing: 3.3px;
-  line-height: 1;
-  margin: 15px 0 0 4px;
-  color: #203441;
-  white-space: nowrap;
-}
-.mobile-card-identity sup {
-  font-size: 6px;
-  letter-spacing: 0;
-  position: relative;
-  top: -0.35em;
-  margin-left: 2px;
-}
-.mobile-card-contact {
-  position: absolute;
-  left: 45%;
-  right: 4%;
-  top: 55.4%;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-  z-index: 3;
-  text-align: right;
-}
-.mobile-card-contact a {
-  font-size: clamp(10px, 3.04vw, 14px);
-  white-space: nowrap;
-  line-height: 1.5;
-  color: #f5f4ed;
-}
-.mobile-card-contact a:last-child {
-  font-size: clamp(9.8px, 2.83vw, 13px);
-}
-.mobile-card-entry {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: 26%;
-  height: 48px;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  border: 1px solid #e8eceab0;
-  border-radius: 7px;
-  background: linear-gradient(#ffffff06, #00000005);
-  box-shadow:
-    inset 0 1px 2px #ffffff0a,
-    0 3px 8px #0000000a;
-}
-.mobile-card-entry input {
+  display: block;
   background: transparent;
   border: 0;
-  padding: 12px 0 12px 16px;
-  flex: 1;
-  min-width: 0;
-  color: #f4f5ef;
+  padding: 0;
+  color: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.card-hotspot:focus-visible,
+.approved-card-skip:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 4px #203441;
+}
+.approved-card-entry {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  background: #20344170;
+  border: 1px solid #f5f3ee70;
+  border-radius: 5px;
   font-family: "Card Lato", Arial, sans-serif;
+}
+.approved-card-entry textarea {
+  width: calc(100% - 32px);
+  height: 100%;
+  min-width: 0;
+  resize: none;
+  background: transparent;
+  color: #f5f3ee;
+  border: 0;
+  padding: 12px 0 8px 8px;
   font-size: 16px;
-  line-height: 1.3;
-  outline-offset: 1px;
+  line-height: 1.4;
+  white-space: nowrap;
+  overflow: hidden;
+  outline: none;
+  font-family: inherit;
 }
-.mobile-card-entry input::placeholder {
-  font-size: clamp(11px, 3.2vw, 15px);
-  color: #e5eae6;
+.approved-card-entry textarea::placeholder {
+  color: #edf0eb;
   opacity: 1;
+  font-size: 12px;
 }
-.mobile-card-entry button {
+.approved-card-send {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 32px;
+  padding: 0;
   display: grid;
   place-items: center;
-  flex-shrink: 0;
-  width: 43px;
-  height: 44px;
-  padding: 0;
   background: transparent;
-  color: #f4f5ef;
+  color: #f5f3ee;
+  border: 0;
 }
-.mobile-card-apps {
+.approved-card-entry.expanded {
+  position: fixed;
+  left: max(12px, env(safe-area-inset-left));
+  right: max(12px, env(safe-area-inset-right));
+  width: auto;
+  height: 132px;
+  z-index: 40;
+  background: #203441;
+  border-color: #f5f3eeb0;
+  box-shadow: 0 6px 30px #0005;
+}
+.approved-card-entry.expanded textarea {
+  width: calc(100% - 48px);
+  padding: 12px 4px 38px 14px;
+  white-space: pre-wrap;
+  overflow: auto;
+}
+.approved-card-entry.expanded .approved-card-send {
+  width: 48px;
+  height: 48px;
+  bottom: auto;
+  top: 4px;
+}
+.approved-card-import {
   position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: max(4.4%, env(safe-area-inset-bottom));
-  height: 18.8%;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(2, 1fr);
-  align-items: center;
-  row-gap: 8px;
-}
-.mobile-card-app {
+  left: 12px;
+  bottom: 7px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  height: 72%;
-  width: 100%;
-  padding: 0 !important;
+  gap: 5px;
+  min-height: 28px;
   background: transparent;
-  color: #f4f4ed;
-  border-radius: 0;
-  transition: background 0.15s;
+  color: #f5f3ee;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 0 4px;
 }
-.mobile-card-app:not(:nth-child(4n)) {
-  border-right: 1px solid #c3d0cc50;
-}
-.mobile-card-app:hover {
-  background: #ffffff07;
-}
-.mobile-card-app svg {
-  width: 38px;
-  height: 38px;
-}
-.mobile-card-whatsapp {
-  position: relative;
-  display: flex;
-}
-.mobile-card-app .mobile-card-whatsapp > svg:last-child {
+.approved-card-entry-error {
   position: absolute;
-  width: 17px;
-  height: 17px;
   left: 10px;
-  top: 9px;
+  bottom: 142px;
+  width: calc(100% - 20px);
+  padding: 10px;
+  background: #203441;
+  border: 1px solid #f5f3ee;
+  font-size: 13px;
+  line-height: 1.5;
 }
-.mobile-card-app:focus-visible,
-.mobile-card-qr:focus-visible {
-  outline: 1px solid #f7f5ed;
-  outline-offset: -2px;
+.approved-card-stage .dialog {
+  max-height: calc(
+    100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 32px
+  );
+  font-family: "Card Lato", Arial, sans-serif;
 }
-.mobile-card-qr:focus-visible {
-  outline-color: #203441;
+.approved-card-stage .dialog > .button {
+  margin-bottom: 12px;
 }
-.mobile-card-app .sr-only {
-  position: absolute;
+.approved-card-stage .dialog .field input,
+.approved-card-stage .dialog textarea {
+  font-size: 16px;
 }
-.mobile-card-intro {
+.card-introduction-review {
+  margin: 12px 0;
+  font-size: 13px;
+}
+.card-introduction-review p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.approved-card-stage .dialog-backdrop.full {
   position: fixed;
   inset: 0;
+  background: #fff;
+  color: #000;
+  padding: 0;
+}
+.approved-card-stage .dialog-backdrop.full .dialog {
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  min-height: 100svh;
+  min-height: 100dvh;
+  padding: 0;
+  background: #fff;
+  color: #000;
+}
+.approved-card-stage .dialog-backdrop.full .dialog-heading h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+.approved-card-stage .dialog-backdrop.full .dialog-heading button {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(16px, env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  z-index: 2;
+  border: 0;
+  background: #fff;
+  color: #000;
+}
+.approved-card-qr {
+  min-height: 100svh;
+  min-height: 100dvh;
   display: grid;
   place-items: center;
-  z-index: 100;
-  background: #203441;
-  animation: mobileIntroFade 1s both;
+  padding: max(68px, env(safe-area-inset-top)) 12px
+    max(24px, env(safe-area-inset-bottom));
 }
-.mobile-card-intro > span {
-  font-family: "Card Didot", Georgia, serif;
-  font-size: 102px;
-  letter-spacing: -18px;
-  color: #ced7d0;
-  text-shadow:
-    0 1px 1px #ffffff77,
-    0 -2px 2px #081b25;
-  animation: mobileIntroMark 1s both;
-}
-.card-capture-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-  margin: 22px 0 10px;
-}
-.card-capture-actions .button {
-  justify-content: flex-start;
-  gap: 18px;
-  padding: 18px;
-}
-@keyframes mobileIntroFade {
-  0%,
-  70% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-@keyframes mobileIntroMark {
-  0% {
-    opacity: 0;
-    transform: scale(0.96);
-  }
-  25%,
-  70% {
-    opacity: 1;
-    transform: scale(1);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.02);
-  }
-}
-@media (min-width: 601px) {
-  .mobile-card {
-    max-width: 420px;
-  }
-  .mobile-card-identity h1 {
-    font-size: 48px;
-  }
-  .mobile-card-contact a {
-    font-size: 13px;
-  }
-  .mobile-card-contact a:last-child {
-    font-size: 12px;
-  }
-  .mobile-card-entry input::placeholder {
-    font-size: 13px;
-  }
-}
-@media (max-height: 680px) {
-  .mobile-card-identity {
-    top: 28%;
-  }
-  .mobile-card-identity h1 {
-    font-size: 36px;
-  }
-  .mobile-card-identity > p {
-    font-size: 8px;
-    margin-top: 10px;
-    letter-spacing: 2.8px;
-  }
-  .mobile-card-contact {
-    gap: 9px;
-  }
-  .mobile-card-contact a {
-    font-size: 11px;
-  }
-  .mobile-card-contact a:last-child {
-    font-size: 10px;
-  }
-  .mobile-card-entry {
-    height: 43px;
-    min-height: 43px;
-    bottom: 25%;
-  }
-  .mobile-card-apps {
-    height: 18%;
-    bottom: 4%;
-  }
-  .mobile-card-app svg {
-    width: 29px;
-    height: 29px;
-  }
-  .mobile-card-app {
-    min-height: 42px;
-  }
-  .mobile-card-qr {
-    top: 12px;
-    right: 10px;
-  }
-  .mobile-card-entry input::placeholder {
-    font-size: 11px;
-  }
+.approved-card-qr svg {
+  width: min(92vw, 70dvh, 480px);
+  height: auto;
+  display: block;
 }
 @media (prefers-reduced-motion: reduce) {
-  .mobile-card-intro,
-  .mobile-card-intro > span {
-    animation: none;
-  }
-}
-
-.mobile-card-stage .dialog-backdrop:not(.full) .dialog {
-  animation: cardPanelEnter 0.2s ease-out;
-}
-.mobile-card-stage .dialog-backdrop.full .qr-code svg {
-  width: min(75vw, 42dvh, 320px);
-  height: auto;
-}
-.mobile-card-stage .dialog-backdrop.full .qr-content {
-  gap: 12px;
-}
-@keyframes cardPanelEnter {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-@media (max-height: 680px) {
-  .mobile-card-stage .dialog-backdrop.full .qr-content > p:first-child {
+  .approved-card-animation {
     display: none;
   }
-  .mobile-card-stage .dialog-backdrop.full .qr-url {
-    font-size: 10px;
-  }
-  .mobile-card-stage .dialog-backdrop.full .qr-content {
-    padding: 12px;
-    gap: 10px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .mobile-card-stage .dialog-backdrop:not(.full) .dialog {
-    animation: none;
+  .approved-card-entry {
+    transition: none;
   }
 }

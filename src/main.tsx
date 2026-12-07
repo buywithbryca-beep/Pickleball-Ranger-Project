@@ -5,6 +5,12 @@ import "./website.css";
 import "./reference-website.css";
 import "./pages/mobile-card.css";
 if (window.location.pathname.replace(/\/$/, "") === "/card") {
+  const viewport = document.querySelector<HTMLMetaElement>(
+    'meta[name="viewport"]',
+  );
+  if (viewport)
+    viewport.content =
+      "width=device-width, initial-scale=1.0, viewport-fit=cover";
   if (!document.querySelector('link[rel="manifest"]')) {
     const manifest = document.createElement("link");
     manifest.rel = "manifest";

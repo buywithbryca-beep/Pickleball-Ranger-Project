@@ -48,7 +48,14 @@ for (const route of [
     route.path === "/card"
       ? `<link rel="manifest" href="/card.webmanifest" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" /><meta name="apple-mobile-web-app-title" content="Sam Wolves" /><meta name="mobile-web-app-capable" content="yes" /><link rel="apple-touch-icon" href="/card-icon-192.png" />`
       : "";
-  const html = template
+  const routeTemplate =
+    route.path === "/card"
+      ? template.replace(
+          "width=device-width, initial-scale=1.0",
+          "width=device-width, initial-scale=1.0, viewport-fit=cover",
+        )
+      : template;
+  const html = routeTemplate
     .replace(/<title>.*?<\/title>/s, `<title>${escape(route.title)}</title>`)
     .replace(
       /<meta name="description"[^>]*\/>/,

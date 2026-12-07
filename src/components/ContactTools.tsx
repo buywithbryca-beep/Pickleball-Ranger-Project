@@ -3,8 +3,12 @@ import { QRCodeSVG } from "qrcode.react";
 import { Camera, Upload, ArrowRight, Download, Share2 } from "lucide-react";
 import { Dialog } from "./Dialog";
 import { Exchange } from "./Exchange";
-import { profile, publicContactUrl, publicSiteUrl } from "../config";
-import { createSamVCard, parseVCard, type ContactDraft } from "../lib/contact";
+import { publicContactUrl } from "../config";
+import { parseVCard, type ContactDraft } from "../lib/contact";
+import {
+  prepareSamContactFile,
+  downloadContactFile,
+} from "../lib/vcard-sharing";
 import { apiClient } from "../lib/services";
 export function SaveContact({
   share = false,
@@ -13,6 +17,7 @@ export function SaveContact({
   id,
   iconOnly = false,
   icon,
+  label,
 }: {
   share?: boolean;
   className?: string;
@@ -20,51 +25,46 @@ export function SaveContact({
   id?: string;
   iconOnly?: boolean;
   icon?: ReactNode;
+  label?: string;
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
+  const prepared = useRef<File | null>(null);
+  useEffect(() => {
+    let active = true;
+    void prepareSamContactFile()
+      .then((file) => {
+        if (active) prepared.current = file;
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
   async function save() {
     setBusy(true);
     setError("");
     try {
-      const response = await fetch("/media/sam-vcard.jpg");
-      if (!response.ok) throw new Error("Photo unavailable");
-      const blob = await response.blob();
-      const base64 = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve((reader.result as string).split(",")[1]);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
-      const card = createSamVCard(
-        { ...profile, website: publicSiteUrl() },
-        base64,
-      );
-      const file = new File([card], "Sam-Wolves.vcf", {
-        type: "text/vcard;charset=utf-8",
-      });
+      const file = prepared.current || (await prepareSamContactFile());
       if (share && navigator.canShare?.({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: "Sam Wolves",
-          text: "Sam’s contact information",
-        });
-        onStatus?.("Contact file shared.");
-      } else {
-        const url = URL.createObjectURL(file),
-          a = document.createElement("a");
-        a.href = url;
-        a.download = "Sam-Wolves.vcf";
-        document.body.append(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 30_000);
-        onStatus?.(
-          "Contact file downloaded. Open it to save Sam in your contacts.",
-        );
+        try {
+          await navigator.share({
+            files: [file],
+            title: "Sam Wolves",
+            text: "Sam’s contact information",
+          });
+          onStatus?.("Contact file shared.");
+          return;
+        } catch (error) {
+          if (error instanceof Error && error.name === "AbortError") return;
+          // A browser may reject file sharing; direct download remains available.
+        }
       }
-    } catch (e) {
-      if (e instanceof Error && e.name === "AbortError") return;
+      downloadContactFile(file);
+      onStatus?.(
+        "Contact file downloaded. Open it to save Sam in your contacts.",
+      );
+    } catch {
       const text =
         "The contact file couldn’t be prepared. Please try again or contact Sam directly.";
       setError(text);
@@ -80,7 +80,9 @@ export function SaveContact({
         className={className}
         onClick={save}
         disabled={busy}
-        aria-label={share ? "Share my contact (.vcf)" : "Save Contact"}
+        aria-label={
+          label || (share ? "Share my contact (.vcf)" : "Save Contact")
+        }
       >
         {iconOnly ? (
           icon || <Share2 size={34} />
@@ -89,9 +91,7 @@ export function SaveContact({
             {share ? <Share2 size={18} /> : <Download size={18} />}
             {busy
               ? "Preparing contact…"
-              : share
-                ? "Share contact file"
-                : "Save Contact"}
+              : label || (share ? "Share contact file" : "Save Contact")}
           </>
         )}
       </button>

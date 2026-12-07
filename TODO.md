@@ -11,7 +11,7 @@
 
 ## Launch inputs still required
 
-- [ ] Obtain Bryan’s final native Canva PNG export for a pixel-accurate typography comparison. The original PPTX and all original media are preserved; the current card raster was rendered without redesign.
+- [x] The owner's final approved DigitalCard_Animated.mp4 supersedes the earlier request for a native Canva PNG. Use the exact MP4 and unaltered final frame; original PPTX/media remain historical source assets.
 - [ ] Set approved public site/contact URLs, social URLs, KDABRA destination, and privacy/consent copy.
 - [ ] Claude connects and verifies existing RoyalSTR Supabase, KDABRA Intelligence, and Twilio. No production integration, SMS delivery, OCR, or authenticated account access is claimed by the frontend shell.
 - [ ] Verify QR, vCard, camera permissions, accessibility, and direct routes on real devices and the selected external host before launch.
@@ -57,3 +57,15 @@
 - [x] Use the darker Midnight Steel background for Explore Properties, with readable light type and unchanged honest property-search interactions.
 - [x] Change the Around Calgary section heading to “Get to know the city with me” and use the reference's spaced uppercase sans-serif plus handwritten-script pairing. This newer explicit script request supersedes the earlier no-script exploration constraint. Keep an urban Calgary presentation, not prairie imagery.
 - [x] Keep the existing section removals and all card/recipient/intelligence experiences intact. No new backend, provider, API, environment variable or hosting publication. Sync complete source/assets/licenses to the approved GitHub and refresh the portable archive.
+
+## Final approved animated digital card — current request
+
+- [x] Implement the supplied DigitalCard_Animated.mp4 as the approved /card visual without redesigning typography, colours, photo, layout or footer icons. Preserve 9:16, safe areas, fullscreen app presentation, no website chrome/decorative phone frame/horizontal scrolling. Retain installable standalone home-screen behavior. Byte hashes, source-render tests and actual phone-size renders confirm implementation; physical installation remains a launch test.
+- [x] Muted inline once-only opening animation, approximately 1–2 seconds if design remains intact; tap to skip, never block immediate controls, retain final visual, static failure fallback and reduced motion. Exact source is played at 5×, with a static stall fail-safe; live mute is enforced during media initialization.
+- [x] Real accessible HTML controls aligned to existing Save Contact, QR and footer artwork, no duplicate icons/text. Discuss proposed icon design changes first; retain intended destinations and truthful unavailable states. No icon changes proposed or made: the approved four footer actions are preserved.
+- [x] Minimal expandable entry, exact typewriter placeholder “Enter your name and phone number”, send arrow, keyboard focus, stop animation while typing; parse/validate combined name/number, allow optional info, concise editable confirmation and explicit SMS/storage consent. Claude connects existing KDABRA/Twilio; never invent saved/sent statuses. Engine checks cover focus, simulated keyboard viewport, edited notes and honest disconnected results; physical keyboard verification remains open above.
+- [ ] Full-screen white QR overlay, real black high-contrast QR with quiet zone to production-origin /connect, simple close; never use decorative embedded QR. Working photo-bearing vCard share/download, verified identity and website, incoming vCard import; no invented brokerage details.
+- [x] Keep /connect recipient Save Contact primary, no private tools, and /card website shortcut separate from unchanged public website. No backend/database/provider purchases or frontend secrets. Source comparison confirms root website/media unchanged; public links and local file functionality verified.
+- [x] Show actual mobile rendering and verify animation/skip, entry/focus, QR, vCard, website navigation and standalone/offline at available Safari/Chrome-like emulators. Distinguish real-device/production-domain tests still requiring launch inputs. Complete portable source/assets and handoff prepared for the final canonical/GitHub save and archive. Chromium/WebKit 390×844, 320×568, 412×915 and landscape 844×390 passed; actual screenshots are available. Physical home-screen installation is not claimed.
+
+The QR/vCard implementation works with the current host, and rendered QR decoding plus original JPEG extraction are verified. The production/custom domain is still awaiting owner confirmation; printed www.samwolves.com is not assumed to be configured. The remaining open QR/vCard criterion is that approved domain and real-device verification, not missing frontend controls.

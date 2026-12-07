@@ -1,8 +1,7 @@
 const CACHE = "sam-card-static-__BUILD_ID__";
 const STATIC = [
   /* BUILD_ASSETS */ "/card",
-  "/media/card-foundation.png",
-  "/media/sam-card-portrait.webp",
+  "/media/digital-card-final.jpg",
   "/media/sam-vcard.jpg",
   "/fonts/gfs-didot.otf",
   "/fonts/lato-regular.ttf",

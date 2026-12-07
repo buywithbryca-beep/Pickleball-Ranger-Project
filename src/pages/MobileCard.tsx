@@ -1,267 +1,427 @@
-import { useEffect, useState, type FormEvent } from "react";
 import {
-  ArrowRight,
-  ContactRound,
-  Facebook,
-  Globe2,
-  Instagram,
-  QrCode,
-  ScanLine,
-  Sparkles,
-  Youtube,
-  MessageCircle,
-  Phone,
-  Camera,
-  FileUp,
-} from "lucide-react";
-import { profile, safeExternalUrl, settings } from "../config";
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+} from "react";
+import { ArrowRight, FileUp } from "lucide-react";
+import { QRCodeSVG } from "qrcode.react";
+import {
+  profile,
+  publicContactUrl,
+  safeExternalUrl,
+  settings,
+} from "../config";
 import { Dialog } from "../components/Dialog";
 import { Exchange } from "../components/Exchange";
-import {
-  ImportDialog,
-  QrDialog,
-  SaveContact,
-  ScannerDialog,
-} from "../components/ContactTools";
-import { extractContact, type ContactDraft } from "../lib/contact";
-function WhatsAppIcon({
-  size = 33,
-  strokeWidth = 1.35,
-}: {
-  size?: number;
-  strokeWidth?: number;
-}) {
+import { ImportDialog, SaveContact } from "../components/ContactTools";
+import { extractCardIntroduction, type ContactDraft } from "../lib/contact";
+import { prepareSamContactFile } from "../lib/vcard-sharing";
+
+const PLACEHOLDER = "Enter your name and phone number";
+const rect = (
+  x: number,
+  y: number,
+  width: number,
+  height: number,
+): CSSProperties => ({
+  left: `${(x / 720) * 100}%`,
+  top: `${(y / 1280) * 100}%`,
+  width: `${(width / 720) * 100}%`,
+  height: `${(height / 1280) * 100}%`,
+});
+type Tool =
+  | "qr"
+  | "exchange"
+  | "files"
+  | "import"
+  | "showing"
+  | "notice"
+  | null;
+
+function CardQr({ onClose }: { onClose: () => void }) {
+  const [url, setUrl] = useState("");
+  useEffect(() => setUrl(publicContactUrl()), []);
   return (
-    <span className="mobile-card-whatsapp">
-      <MessageCircle size={size} strokeWidth={strokeWidth} />
-      <Phone size={17} strokeWidth={strokeWidth} />
-    </span>
+    <Dialog title="Sam Wolves contact QR code" full onClose={onClose}>
+      <div className="approved-card-qr">
+        {url && (
+          <QRCodeSVG
+            value={url}
+            size={420}
+            level="H"
+            marginSize={4}
+            bgColor="#ffffff"
+            fgColor="#000000"
+            title="Sam Wolves public contact page QR code"
+          />
+        )}
+      </div>
+    </Dialog>
   );
 }
-type Tool = "qr" | "exchange" | "capture" | "scan" | "import" | "notice" | null;
+
 export function MobileCard() {
+  const media = useRef<HTMLVideoElement>(null);
+  const entry = useRef<HTMLTextAreaElement>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const finished = useRef(false);
+  const [intro, setIntro] = useState(false);
   const [tool, setTool] = useState<Tool>(null);
   const [raw, setRaw] = useState("");
   const [initial, setInitial] = useState<ContactDraft>();
-  const [placeholder, setPlaceholder] = useState(
-    "Enter your name and phone number...",
-  );
+  const [expanded, setExpanded] = useState(false);
+  const [placeholder, setPlaceholder] = useState(PLACEHOLDER);
+  const [error, setError] = useState("");
   const [status, setStatus] = useState("");
-  const [intro, setIntro] = useState(false);
-  useEffect(() => {
-    document.body.classList.add("mobile-card-open");
-    const oldTheme = document.querySelector<HTMLMetaElement>(
-      'meta[name="theme-color"]',
-    )?.content;
-    const theme = document.querySelector<HTMLMetaElement>(
-      'meta[name="theme-color"]',
-    );
-    if (theme) theme.content = "#203441";
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    let typing: ReturnType<typeof setTimeout> | undefined;
-    try {
-      if (!sessionStorage.getItem("sam-card-intro")) {
-        setIntro(true);
-        sessionStorage.setItem("sam-card-intro", "1");
-        timer = setTimeout(() => setIntro(false), 1000);
-      }
-    } catch {
-      setIntro(true);
-      timer = setTimeout(() => setIntro(false), 1000);
-    }
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const text = "Enter your name and phone number...";
-      let i = 0;
-      setPlaceholder("");
-      const type = () => {
-        i++;
-        setPlaceholder(text.slice(0, i));
-        if (i < text.length) typing = setTimeout(type, 50);
-      };
-      typing = setTimeout(type, 1150);
-    }
-    if ("serviceWorker" in navigator && import.meta.env.PROD)
-      void navigator.serviceWorker
-        .register("/card-sw.js", { scope: "/card" })
-        .catch(() => {});
-    return () => {
-      document.body.classList.remove("mobile-card-open");
-      if (timer) clearTimeout(timer);
-      if (typing) clearTimeout(typing);
-      if (theme && oldTheme) theme.content = oldTheme;
-    };
-  }, []);
-  function review(e: FormEvent) {
-    e.preventDefault();
-    setInitial(extractContact(raw) || undefined);
-    setTool("exchange");
+  const [viewport, setViewport] = useState<{ top: number; height: number }>();
+  const closeTool = useCallback(() => setTool(null), []);
+  const website = safeExternalUrl(settings.siteUrl) || "/";
+  const listings = `${website.replace(/\/$/, "") || "/"}${website === "/" ? "" : "/"}#listings`;
+
+  function silenceVideo() {
+    const video = media.current;
+    if (!video) return;
+    if (!video.muted) video.muted = true;
+    if (video.volume !== 0) video.volume = 0;
+  }
+  function endIntro() {
+    finished.current = true;
+    media.current?.pause();
+    setIntro(false);
+  }
+  function openTool(next: Tool) {
+    endIntro();
+    entry.current?.blur();
+    setExpanded(false);
+    setTool(next);
   }
   function showStatus(message: string) {
     setStatus(message);
-    setTool("notice");
+    openTool("notice");
   }
-  const website = safeExternalUrl(settings.siteUrl) || "/";
-  const intelligence = safeExternalUrl(settings.kDabraUrl) || "/intelligence";
-  const social = [
-    {
-      label: "Instagram",
-      href: safeExternalUrl(settings.instagram),
-      Icon: Instagram,
-    },
-    {
-      label: "YouTube",
-      href: safeExternalUrl(settings.youtube),
-      Icon: Youtube,
-    },
-    {
-      label: "Facebook",
-      href: safeExternalUrl(settings.facebook),
-      Icon: Facebook,
-    },
-    {
-      label: "WhatsApp",
-      href: `https://wa.me/${profile.phone.slice(1)}`,
-      Icon: WhatsAppIcon,
-    },
-  ];
+
+  useEffect(() => {
+    document.body.classList.add("mobile-card-open");
+    const theme = document.querySelector<HTMLMetaElement>(
+      'meta[name="theme-color"]',
+    );
+    const oldTheme = theme?.content;
+    if (theme) theme.content = "#203441";
+    void prepareSamContactFile().catch(() => {});
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const video = media.current;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const stop = () => {
+      finished.current = true;
+      video?.pause();
+      setIntro(false);
+    };
+    const changed = () => {
+      if (preference.matches) stop();
+    };
+    if (preference.matches) stop();
+    else if (video) {
+      finished.current = false;
+      // Hydration alone does not reliably set the live muted property in WebKit.
+      video.defaultMuted = true;
+      video.muted = true;
+      video.volume = 0;
+      // Preserve all approved motion, but present it in about two seconds.
+      video.playbackRate = 5;
+      setIntro(true);
+      void video.play().catch(stop);
+      // Playback/network stalls must not keep the card in an intro state.
+      timer = setTimeout(stop, 2500);
+    }
+    preference.addEventListener("change", changed);
+    const updateViewport = () => {
+      const visual = window.visualViewport;
+      setViewport({
+        top: visual?.offsetTop || 0,
+        height: visual?.height || window.innerHeight,
+      });
+    };
+    updateViewport();
+    window.visualViewport?.addEventListener("resize", updateViewport);
+    window.visualViewport?.addEventListener("scroll", updateViewport);
+    if ("serviceWorker" in navigator && import.meta.env.PROD) {
+      void navigator.serviceWorker
+        .register("/card-sw.js", { scope: "/card" })
+        .catch(() => {});
+    }
+    return () => {
+      document.body.classList.remove("mobile-card-open");
+      if (timer) clearTimeout(timer);
+      video?.pause();
+      preference.removeEventListener("change", changed);
+      window.visualViewport?.removeEventListener("resize", updateViewport);
+      window.visualViewport?.removeEventListener("scroll", updateViewport);
+      if (theme && oldTheme) theme.content = oldTheme;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (
+      raw ||
+      expanded ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setPlaceholder(PLACEHOLDER);
+      return;
+    }
+    let index = 0;
+    let timer: ReturnType<typeof setTimeout>;
+    setPlaceholder("");
+    const type = () => {
+      index++;
+      setPlaceholder(PLACEHOLDER.slice(0, index));
+      if (index < PLACEHOLDER.length) timer = setTimeout(type, 65);
+    };
+    timer = setTimeout(type, 150);
+    return () => clearTimeout(timer);
+  }, [raw, expanded]);
+
+  function review(event: FormEvent) {
+    event.preventDefault();
+    endIntro();
+    if (!raw.trim()) {
+      setExpanded(true);
+      entry.current?.focus();
+      return;
+    }
+    const contact = extractCardIntroduction(raw);
+    if (!contact) {
+      setExpanded(true);
+      setError("Enter one name and a valid phone number.");
+      entry.current?.focus();
+      return;
+    }
+    setInitial(contact);
+    setError("");
+    openTool("exchange");
+  }
+  const entryStyle: CSSProperties = expanded
+    ? {
+        top: `${Math.max(8, (viewport?.top || 0) + (viewport?.height || 600) - 144)}px`,
+      }
+    : rect(374, 1008, 310, 96);
+
   return (
-    <div className="mobile-card-stage">
+    <div className="mobile-card-stage approved-card-stage">
       <main
-        className="mobile-card"
+        className="mobile-card approved-card"
         aria-label="Sam Wolves digital business card"
       >
+        <h1 className="card-accessible">Sam Wolves — REALTOR®</h1>
+        <p className="card-accessible">
+          {profile.displayPhone} · {profile.email} · Calgary, AB
+        </p>
         <img
-          className="mobile-card-foundation"
-          src="/media/card-foundation.png"
+          className="approved-card-art"
+          src="/media/digital-card-final.jpg"
           alt=""
           aria-hidden="true"
+          width={720}
+          height={1280}
+          fetchPriority="high"
         />
-        <button
-          className="mobile-card-qr"
-          aria-label="Show my full-screen QR code"
-          onClick={() => setTool("qr")}
+        <video
+          ref={media}
+          className={`approved-card-animation${intro ? " playing" : ""}`}
+          muted
+          playsInline
+          preload="auto"
+          poster="/media/digital-card-final.jpg"
+          aria-hidden="true"
+          onEnded={endIntro}
+          onError={endIntro}
+          onLoadedMetadata={silenceVideo}
+          onVolumeChange={silenceVideo}
+          onPlay={() => {
+            silenceVideo();
+            if (finished.current) media.current?.pause();
+          }}
         >
-          <QrCode size={24} strokeWidth={1.7} />
-        </button>
-        <div className="mobile-card-photo">
-          <img
-            src="/media/sam-card-portrait.webp"
-            alt="Sam Wolves, original supplied photograph"
-          />
-        </div>
-        <div className="mobile-card-identity">
-          <h1>
-            Sam
-            <br />
-            Wolves
-          </h1>
-          <p>
-            REALTOR<sup>®</sup>
-          </p>
-        </div>
-        <div className="mobile-card-contact">
-          <a href={`tel:${profile.phone}`}>{profile.displayPhone}</a>
-          <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        </div>
-        <form className="mobile-card-entry" onSubmit={review}>
-          <label className="sr-only" htmlFor="mobile-card-introduction">
-            Enter your name and phone number
-          </label>
-          <input
-            id="mobile-card-introduction"
-            value={raw}
-            onChange={(e) => setRaw(e.target.value)}
-            placeholder={placeholder}
-            autoComplete="off"
-            maxLength={1000}
-            aria-label="Enter your name and phone number"
-          />
-          <button type="submit" aria-label="Expand and review contact details">
-            <ArrowRight size={23} strokeWidth={1.4} />
+          <source src="/media/digital-card-animated.mp4" type="video/mp4" />
+        </video>
+        {intro && (
+          <button
+            className="approved-card-skip"
+            aria-label="Skip opening animation"
+            onClick={endIntro}
+          >
+            <span className="card-accessible">Skip opening animation</span>
           </button>
-        </form>
-        <div className="mobile-card-apps" aria-label="Application shortcuts">
-          <SaveContact
-            share
-            iconOnly
-            icon={<ContactRound size={34} strokeWidth={1.3} />}
-            className="mobile-card-app"
-            onStatus={showStatus}
+        )}
+        <div className="approved-card-live-controls">
+          <a
+            className="card-hotspot"
+            style={rect(375, 680, 312, 55)}
+            href={`tel:${profile.phone}`}
+            aria-label={`Call Sam ${profile.displayPhone}`}
+            onClick={endIntro}
+          />
+          <a
+            className="card-hotspot"
+            style={rect(375, 735, 312, 55)}
+            href={`mailto:${profile.email}`}
+            aria-label={`Email Sam ${profile.email}`}
+            onClick={endIntro}
+          />
+          <a
+            className="card-hotspot"
+            style={rect(375, 833, 312, 46)}
+            href={website}
+            aria-label="My website"
+            onClick={endIntro}
           />
           <button
-            className="mobile-card-app"
-            aria-label="Scan or import their business card"
-            onClick={() => setTool("capture")}
-          >
-            <ScanLine size={35} strokeWidth={1.3} />
-          </button>
-          <a className="mobile-card-app" href={website} aria-label="My website">
-            <Globe2 size={35} strokeWidth={1.25} />
-          </a>
-          <a
-            className="mobile-card-app"
-            href={intelligence}
-            aria-label="KDABRA"
-          >
-            <Sparkles size={36} strokeWidth={1.2} />
-          </a>
-          {social.map(({ label, href, Icon }) =>
-            href ? (
-              <a
-                key={label}
-                className="mobile-card-app"
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={label}
-              >
-                <Icon size={33} strokeWidth={1.35} />
-              </a>
-            ) : (
-              <button
-                key={label}
-                className="mobile-card-app"
-                aria-label={label}
-                onClick={() => showStatus(`${label} is not linked yet.`)}
-              >
-                <Icon size={33} strokeWidth={1.35} />
-              </button>
-            ),
-          )}
-        </div>
-      </main>
-      {intro && (
-        <div className="mobile-card-intro" aria-hidden="true">
-          <span>SW</span>
-        </div>
-      )}
-      {tool === "qr" && <QrDialog onClose={() => setTool(null)} />}
-      {tool === "exchange" && (
-        <Dialog title="Exchange contact details" onClose={() => setTool(null)}>
-          <Exchange initial={initial} initialText={raw} source="digital_card" />
-        </Dialog>
-      )}
-      {tool === "capture" && (
-        <Dialog title="Add a contact" onClose={() => setTool(null)}>
-          <div className="card-capture-actions">
-            <button className="button steel" onClick={() => setTool("scan")}>
-              <Camera size={20} />
-              Scan a business card
-            </button>
+            className="card-hotspot"
+            style={rect(374, 911, 264, 88)}
+            aria-label="Save Contact"
+            onClick={() => openTool("files")}
+          />
+          <div className="approved-card-footer" aria-label="Card shortcuts">
+            <a
+              className="card-hotspot"
+              style={rect(0, 1144, 167, 112)}
+              href={listings}
+              aria-label="Listings"
+              onClick={endIntro}
+            />
             <button
-              className="button outline"
-              onClick={() => setTool("import")}
-            >
-              <FileUp size={20} />
-              Import a vCard
-            </button>
+              className="card-hotspot"
+              style={rect(167, 1144, 193, 112)}
+              aria-label="Book a Showing"
+              onClick={() => openTool("showing")}
+            />
+            <a
+              className="card-hotspot"
+              style={rect(360, 1144, 166, 112)}
+              href={`sms:${profile.phone}`}
+              aria-label="Message Me"
+              onClick={endIntro}
+            />
+            <button
+              className="card-hotspot"
+              style={rect(526, 1144, 194, 112)}
+              aria-label="Scan My Card"
+              onClick={() => openTool("qr")}
+            />
           </div>
+        </div>
+        <form
+          ref={form}
+          className={`approved-card-entry${expanded ? " expanded" : ""}`}
+          style={entryStyle}
+          onSubmit={review}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node))
+              setExpanded(false);
+          }}
+        >
+          <label className="card-accessible" htmlFor="mobile-card-introduction">
+            {PLACEHOLDER}
+          </label>
+          <textarea
+            id="mobile-card-introduction"
+            ref={entry}
+            value={raw}
+            placeholder={placeholder}
+            rows={expanded ? 3 : 1}
+            maxLength={1000}
+            autoComplete="off"
+            enterKeyHint="send"
+            aria-label={PLACEHOLDER}
+            aria-expanded={expanded}
+            onFocus={() => {
+              endIntro();
+              setExpanded(true);
+            }}
+            onChange={(event) => {
+              setRaw(event.target.value);
+              setError("");
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                entry.current?.blur();
+                setExpanded(false);
+              }
+              if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                review(event);
+              }
+            }}
+          />
+          <button
+            className="approved-card-send"
+            type="submit"
+            aria-label="Review contact details"
+          >
+            <ArrowRight size={20} strokeWidth={1.4} />
+          </button>
+          {expanded && (
+            <button
+              type="button"
+              className="approved-card-import"
+              onClick={() => openTool("import")}
+            >
+              <FileUp size={15} /> Import .vcf
+            </button>
+          )}
+          {error && (
+            <p className="approved-card-entry-error" role="alert">
+              {error}
+            </p>
+          )}
+        </form>
+      </main>
+      {tool === "qr" && <CardQr onClose={closeTool} />}
+      {tool === "exchange" && (
+        <Dialog title="Confirm your details" onClose={closeTool}>
+          <Exchange
+            initial={initial}
+            initialText={raw}
+            introduction={raw}
+            compact
+            source="digital_card"
+          />
         </Dialog>
       )}
-      {tool === "scan" && <ScannerDialog onClose={() => setTool(null)} />}
-      {tool === "import" && <ImportDialog onClose={() => setTool(null)} />}
+      {tool === "files" && (
+        <Dialog title="Contact files" onClose={closeTool}>
+          <SaveContact
+            share
+            label="Share Sam’s contact"
+            onStatus={showStatus}
+          />
+          <SaveContact
+            label="Download Sam’s contact"
+            className="button outline"
+            onStatus={showStatus}
+          />
+          <button className="quiet-button" onClick={() => setTool("import")}>
+            <FileUp size={17} /> Import their .vcf
+          </button>
+        </Dialog>
+      )}
+      {tool === "import" && <ImportDialog onClose={closeTool} />}
+      {tool === "showing" && (
+        <Dialog title="Arrange a showing" onClose={closeTool}>
+          <p>Call or text Sam to arrange a property showing.</p>
+          <a className="button steel" href={`tel:${profile.phone}`}>
+            Call Sam
+          </a>
+          <a className="button outline" href={`sms:${profile.phone}`}>
+            Text Sam
+          </a>
+        </Dialog>
+      )}
       {tool === "notice" && (
-        <Dialog title="Contact card" onClose={() => setTool(null)}>
+        <Dialog title="Contact file" onClose={closeTool}>
           <p role="status">{status}</p>
         </Dialog>
       )}

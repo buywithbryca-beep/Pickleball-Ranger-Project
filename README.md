@@ -4,7 +4,7 @@ A portable real-estate website and digital business card for Sam Wolves. The fro
 
 ## What this project is—and is not
 
-The public experience includes a one-page real-estate website, retained service/funnel landing pages, a recipient contact page, and a standalone full-screen digital card using the unchanged supplied Canva background, Sam’s original photograph and live accessible controls. Photography, the supplied hero video, thumbnails, and card images are served from local `public/media` files—not Manus storage runtime URLs.
+The public experience includes a one-page real-estate website, retained service/funnel landing pages, a recipient contact page, and a standalone full-screen digital card using the exact approved `DigitalCard_Animated.mp4` and its unaltered final frame, with live accessible HTML controls. Photography, the supplied hero video, thumbnails, and card images are served from local `public/media` files—not Manus storage runtime URLs.
 
 The workspace is an explicitly labelled, gated **preview**. Its gate is not authentication, its examples are not real records, and it is not a rebuilt KDABRA product. Production auth, records, extraction, SMS, and storage are disconnected. Claude will connect the existing RoyalSTR Supabase auth/database/storage, KDABRA Intelligence, and Twilio infrastructure through the integration boundary described in [TECHNICAL_HANDOFF.md](TECHNICAL_HANDOFF.md).
 
@@ -45,12 +45,12 @@ These are validation commands to run; this README is not evidence that they pass
 
 | Routes | Purpose |
 | --- | --- |
-| `/` | Supplied-layout website: portrait-left hero, consultation actions, four service columns, property searches and Calgary notes |
+| `/` | Complete owner-supplied hero video, consultation actions, four service columns, dark property searches and Calgary notes with script typography |
 | `/design/typography` | Legacy noindex review URL, now resolves to the current supplied layout without design controls |
 | `/buy`, `/sell`, `/invest` | Buyer, seller, and investor services |
 | `/resources`, `/short-term-rentals`, `/about` | Resources, rental opportunities, and Sam’s introduction |
 | `/connect` (legacy `/contact`) | Public recipient page: save Sam’s contact, exchange details, call, text, and approved shortcuts; no login or app installation required |
-| `/card` | Standalone one-screen home-screen application with original Canva foundation, original Sam photo, QR, VCF, scan/import, one entry field and eight unlabeled icons |
+| `/card` | Exact approved 9:16 video/final-frame card, Save Contact, one expandable entry and four original footer controls: Listings, Book a Showing, Message Me, Scan My Card |
 | `/intelligence` | Future private KDABRA entry, currently an alias of the disconnected example workspace |
 | `/landing/buy`, `/landing/sell`, `/landing/invest`, `/landing/short-term-rentals` | Dedicated lead-funnel pages |
 | `/workspace`, `/workspace/walkthrough`, `/workspace/contacts`, `/workspace/follow-ups` | Preview-only workspace, behind a demo boundary—not production authentication |
@@ -84,7 +84,7 @@ There is **no simulated sent or delivered status**. A future backend must acknow
 
 1. Confirm the full source is synchronized to the owner-selected repository above, then choose a host.
 2. Set the final domain, recipient contact URL, and verified destinations; rebuild with those values.
-3. Obtain final Canva PNG exports if exact font fidelity is required. The supplied PowerPoint was rendered without redesign, but LibreOffice can substitute fonts.
+3. Preserve the approved MP4 and extracted final JPEG byte-for-byte. A new Canva export is not required for this approved card; prior PPTX rendering notes are historical.
 4. Run the validation commands and verify direct route loads, 404s, QR destination, contact data, downloads, and mobile interactions on the chosen host.
 5. Keep API mode off unless the authenticated integration and server-side consent/rate limits have been verified.
 
@@ -99,3 +99,11 @@ The frontend passes typechecking, mocked unit tests, and static builds. All 20 a
 The latest homepage uses the owner's complete supplied hero video unchanged, with no extra portrait/heading layered over it. Real desktop controls align to the artwork; readable mobile navigation/actions sit below the intact frame. Explore Properties uses dark Midnight Steel. Around Calgary reads “Get to know the city with me”, using spaced Manrope capitals with handwritten Allison script. The section 02/04/05 removals and standalone card remain unchanged.
 
 See [current website decisions](docs/CURRENT_WEBSITE.md), [new hero provenance](docs/NEW_HERO_MEDIA.md), and [font sources/licenses](docs/FONT_SOURCES.md). Older portrait/comparison documents are historical, not instructions to restore those attempts. No new service or environment variable.
+
+## Final approved animated card
+
+`MobileCard.tsx` and `mobile-card.css` contain the 9:16 artwork box, safe-area sizing and transparent semantic hotspots. The exact approved video plays once, muted and inline, at 5× speed (about two seconds), with background tap-to-skip and controls available immediately. The exact final-frame JPEG is shown after completion, on failure, with reduced motion, or offline. No card typography, colours, portrait or footer artwork is reconstructed. Only the separately requested minimal expandable entry is added in the unused steel patch.
+
+Save Contact opens native-share/direct-download/local-import actions. The actual QR opens a white fullscreen overlay and resolves `/connect` from approved URL configuration or the current deployment origin. Book a Showing offers honest call/text actions, not a booking service; Listings opens the existing property section. Optional introduction text is included in the explicitly consented future connection payload, with separate honest SMS/storage statuses. No backend or new environment variable was introduced. See [approved media and hotspot map](docs/APPROVED_CARD_MEDIA.md).
+
+`scripts/verify-mobile-card.py` is optional development QA requiring Python Playwright, Chromium/WebKit and OpenCV. These packages are not production dependencies. Its checks distinguish mobile-engine emulation and stubbed file sharing from real handset keyboards, OS contact import, camera scanning and home-screen installation.

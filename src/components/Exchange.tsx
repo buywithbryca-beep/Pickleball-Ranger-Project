@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import {
   extractContact,
+  extractCardIntroduction,
   normalizePhone,
   buildIntroductoryMessage,
   type ContactDraft,
@@ -75,17 +76,22 @@ export function Exchange({
   source = "contact_page",
   intent,
   leadMessage,
+  compact = false,
+  introduction,
 }: {
   initial?: ContactDraft;
   initialText?: string;
   source?: ConnectionSource;
   intent?: LeadPayload["intent"];
   leadMessage?: string;
+  compact?: boolean;
+  introduction?: string;
 }) {
   const [stage, setStage] = useState<"entry" | "review" | "result">(
     initial ? "review" : "entry",
   );
   const [raw, setRaw] = useState(initialText);
+  const [confirmedIntroduction, setConfirmedIntroduction] = useState(introduction);
   const [draft, setDraft] = useState<ContactDraft>(
     initial || { name: "", phone: "" },
   );
@@ -123,9 +129,11 @@ export function Exchange({
       source,
       intent,
       leadMessage,
+      introduction: confirmedIntroduction,
     });
     const payload = submission.current.get(signature, () => ({
       contact,
+      ...(confirmedIntroduction?.trim() ? { message: confirmedIntroduction.trim() } : {}),
       requestSms,
       source,
       idempotencyKey: crypto.randomUUID(),
@@ -209,7 +217,7 @@ export function Exchange({
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            const contact = extractContact(raw);
+            const contact = compact ? extractCardIntroduction(raw) : extractContact(raw);
             if (contact) {
               submission.current.clear();
               setDraft(contact);
@@ -228,7 +236,10 @@ export function Exchange({
             <textarea
               id="exchange-text"
               value={raw}
-              onChange={(e) => setRaw(e.target.value)}
+              onChange={(e) => {
+                setRaw(e.target.value);
+                if (introduction !== undefined) setConfirmedIntroduction(e.target.value);
+              }}
               placeholder={placeholder}
               maxLength={1000}
               rows={2}
@@ -334,7 +345,9 @@ export function Exchange({
       >
         <ChevronLeft size={15} /> Back
       </button>
-      <p>Make sure this is you. You can edit anything before continuing.</p>
+      {!compact && (
+        <p>Make sure this is you. You can edit anything before continuing.</p>
+      )}
       <label className="field">
         Your name
         <input
@@ -375,6 +388,12 @@ export function Exchange({
             maxLength={254}
           />
         </label>
+      )}
+      {confirmedIntroduction && (
+        <details className="card-introduction-review">
+          <summary>Your introduction</summary>
+          <p>{confirmedIntroduction}</p>
+        </details>
       )}
       <label className="check-field">
         <input
@@ -422,10 +441,12 @@ export function Exchange({
             : "Confirm & connect"}{" "}
         <ArrowRight size={17} />
       </button>
-      <p className="privacy-note">
-        Your details are used for this connection. An SMS is only requested if
-        you opt in.
-      </p>
+      {!compact && (
+        <p className="privacy-note">
+          Your details are used for this connection. An SMS is only requested if
+          you opt in.
+        </p>
+      )}
     </form>
   );
 }

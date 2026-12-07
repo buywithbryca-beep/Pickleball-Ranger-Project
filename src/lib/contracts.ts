@@ -52,6 +52,8 @@ export interface ConnectionConsent {
 
 export interface ConnectionPayload {
   contact: ContactDraft;
+  /** Optional recipient-provided introduction/notes, confirmed before submission. */
+  message?: string;
   requestSms: boolean;
   consent: ConnectionConsent;
   source: ConnectionSource;
@@ -278,6 +280,7 @@ export function validateAttribution(value: unknown): Attribution {
 export function validateConnectionPayload(value: unknown): ConnectionPayload {
   const data = objectValue(value, "Connection");
   const consent = objectValue(data.consent, "Consent");
+  optionalString(data, "message", 10_000);
   const requestSms = booleanValue(data.requestSms, "requestSms");
   const contactStorage = booleanValue(
     consent.contactStorage,
@@ -306,6 +309,7 @@ export function validateConnectionPayload(value: unknown): ConnectionPayload {
     );
   return {
     contact: validateContactDraft(data.contact),
+    ...(data.message !== undefined ? { message: data.message as string } : {}),
     requestSms,
     consent: {
       contactStorage,
