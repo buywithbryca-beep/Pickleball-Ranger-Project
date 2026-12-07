@@ -159,3 +159,15 @@ test("dark property search and Around Calgary use the requested reference-inspir
   ])
     assert.ok(existsSync(asset), asset);
 });
+
+test("card Listings opens the landing-page top with a muted inline autoplay hero", () => {
+  const card = renderRoute("/card");
+  const listings = card.match(/<a[^>]*aria-label="Listings"[^>]*>/)?.[0] || "";
+  assert.ok(listings.includes('href="/"'));
+  assert.ok(!listings.includes("#listings"));
+  const home = renderRoute("/");
+  const hero = home.match(/<video[^>]*class="supplied-hero-video"[^>]*>/)?.[0] || "";
+  assert.match(hero, /autoplay/i);
+  assert.match(hero, /muted/i);
+  assert.match(hero, /playsinline/i);
+});

@@ -138,7 +138,7 @@ with sync_playwright() as p:
                 assert page.url == BASE + '/'
                 page.goto(BASE + '/card', wait_until='networkidle')
                 page.get_by_role('link', name='Listings', exact=True).click()
-                assert page.url == BASE + '/#listings'
+                assert page.url == BASE + '/'
                 page.goto(BASE + '/connect')
                 assert page.get_by_role('button', name='Save Contact', exact=True).count() == 1
                 assert page.locator('a[href="/card"],a[href="/workspace"],a[href="/intelligence"]').count() == 0

@@ -59,7 +59,7 @@ Contact-row icons, top to bottom: telephone handset, envelope, location pin, glo
 
 Left to right, with the artwork's existing labels unchanged:
 
-1. **Listings** — outlined house icon. Intended for Sam's real-estate listings/public website, not a social account.
+1. **Listings** — outlined house icon. The owner's latest request directs this to the top of Sam's existing landing page (`/` or approved website URL), not `/#listings`, with the supplied hero autoplaying muted and inline subject to browser/reduced-motion restrictions. The original label/icon remain unchanged.
 2. **Book a Showing** — calendar icon. Intended for a showing/appointment action. The media does not identify a verified booking URL; do not invent one.
 3. **Message Me** — speech bubble with three dots. Intended for messaging Sam; SMS to the confirmed number is a reasonable direct implementation, not a claim of an existing backend integration.
 4. **Scan My Card** — stylized QR glyph. Intended to open the requested full-screen real QR overlay pointing at production `/connect`. The baked glyph is decorative and must not be treated as the actual QR payload.

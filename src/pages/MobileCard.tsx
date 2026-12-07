@@ -79,7 +79,6 @@ export function MobileCard() {
   const [viewport, setViewport] = useState<{ top: number; height: number }>();
   const closeTool = useCallback(() => setTool(null), []);
   const website = safeExternalUrl(settings.siteUrl) || "/";
-  const listings = `${website.replace(/\/$/, "") || "/"}${website === "/" ? "" : "/"}#listings`;
 
   function silenceVideo() {
     const video = media.current;
@@ -288,7 +287,7 @@ export function MobileCard() {
             <a
               className="card-hotspot"
               style={rect(0, 1144, 167, 112)}
-              href={listings}
+              href={website}
               aria-label="Listings"
               onClick={endIntro}
             />

@@ -38,6 +38,10 @@ export function SuppliedHero({ onConsult }: { onConsult: () => void }) {
         video.current?.pause();
         setPaused(true);
       } else {
+        if (video.current) {
+          video.current.defaultMuted = true;
+          video.current.muted = true;
+        }
         void video.current?.play().catch(() => setPaused(true));
       }
     };
@@ -96,6 +100,7 @@ export function SuppliedHero({ onConsult }: { onConsult: () => void }) {
           aria-hidden="true"
           onPause={() => setPaused(true)}
           onPlay={() => {
+            if (video.current) video.current.muted = true;
             setPaused(false);
             setEnded(false);
           }}
