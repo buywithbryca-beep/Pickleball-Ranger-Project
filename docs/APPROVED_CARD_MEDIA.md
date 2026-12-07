@@ -37,9 +37,9 @@ Inspected native-resolution opening/final frames and a source contact sheet at 0
 
 ### Intro recommendation
 
-Prefer playing the unchanged MP4 **once at `playbackRate = 5`**, muted and inline, then retaining the supplied final JPEG. This presents all 10 seconds of the approved motion in approximately 2 seconds without dropping any source composition or authoring another video. Keep real HTML hotspots usable while it plays; tapping to skip should immediately show the final JPEG. Display the final JPEG immediately for reduced motion or playback failure. Do not loop.
+The owner rejected the fast-forwarded intro. Play the unchanged MP4 **once at `playbackRate = 1`**, muted and inline, preserving its original approximately ten-second pace, then retain the supplied final JPEG. Keep real HTML hotspots usable while it plays; tapping to skip should immediately show the final JPEG. Display the final JPEG immediately for reduced motion or playback failure. Do not loop, retime or trim the approved source.
 
-An alternative is the first 1.5 seconds at normal speed followed by the final JPEG. That preserves every visual element and its geometry because the full card is present from frame 0, but it omits most of the light sweep and jumps from the upper-S highlight to the final right-W highlight. Full-video 5× playback is the stronger preservation choice. No retimed or trimmed derivative was created.
+The earlier 5× implementation was a playback setting, not a modified file. It is superseded. The current 15-second stall safeguard permits complete normal-speed playback rather than stopping it after 2.5 seconds. The MP4 remains byte-identical; no retimed or trimmed derivative was created.
 
 ## Exact baked-in content
 

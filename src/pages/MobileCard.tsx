@@ -129,12 +129,12 @@ export function MobileCard() {
       video.defaultMuted = true;
       video.muted = true;
       video.volume = 0;
-      // Preserve all approved motion, but present it in about two seconds.
-      video.playbackRate = 5;
+      // Preserve the owner's original ten-second animation at its authored pace.
+      video.playbackRate = 1;
       setIntro(true);
       void video.play().catch(stop);
-      // Playback/network stalls must not keep the card in an intro state.
-      timer = setTimeout(stop, 2500);
+      // Allow the complete normal-speed film; only stalled playback uses this guard.
+      timer = setTimeout(stop, 15000);
     }
     preference.addEventListener("change", changed);
     const updateViewport = () => {

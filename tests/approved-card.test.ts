@@ -71,3 +71,11 @@ test("card introduction keeps trailing notes out of the name and preserves optio
   assert.equal(extractCardIntroduction("Michael 12345"), null);
   assert.equal(extractCardIntroduction("Michael 403 555 0123 or 587 555 0142"), null);
 });
+
+test("approved animation uses its original pace and is not cut off after two seconds", () => {
+  const source = readFileSync("src/pages/MobileCard.tsx", "utf8");
+  assert.ok(source.includes("video.playbackRate = 1;"));
+  assert.ok(source.includes("setTimeout(stop, 15000)"));
+  assert.ok(!source.includes("video.playbackRate = 5"));
+  assert.ok(!source.includes("setTimeout(stop, 2500)"));
+});

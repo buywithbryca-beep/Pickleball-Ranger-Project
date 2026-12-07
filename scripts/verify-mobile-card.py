@@ -47,7 +47,7 @@ with sync_playwright() as p:
             assert page.goto(BASE + '/card', wait_until='domcontentloaded').status == 200
             page.wait_for_function('document.querySelector("video").currentTime > 0')
             playing = page.locator('video').evaluate('(v)=>({current:v.currentTime,rate:v.playbackRate,muted:v.muted,inline:v.playsInline,loop:v.loop})')
-            assert playing['muted'] and playing['inline'] and not playing['loop'] and playing['rate'] == 5, playing
+            assert playing['muted'] and playing['inline'] and not playing['loop'] and playing['rate'] == 1, playing
             if width == 390:
                 # A real hotspot works while the approved animation is still playing.
                 page.get_by_role('button', name='Book a Showing', exact=True).click()
@@ -61,7 +61,7 @@ with sync_playwright() as p:
                 page.wait_for_function('!document.querySelector(".approved-card-skip")')
                 assert page.locator('.approved-card-animation.playing').count() == 0
                 page.reload(wait_until='domcontentloaded')
-            page.wait_for_timeout(2800)
+            page.wait_for_function('document.querySelector("video").ended', timeout=20000)
             assert page.locator('.approved-card-animation.playing').count() == 0
             assert page.locator('video').evaluate('v=>v.paused')
             art = page.locator('.approved-card').bounding_box()
