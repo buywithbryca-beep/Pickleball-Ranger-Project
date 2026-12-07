@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowRight, ArrowUpRight, Check, MapPin } from "lucide-react";
+import { Check, MapPin } from "lucide-react";
 import { serviceCopy } from "../routes";
 import { ConnectBanner } from "../components/Layout";
 import { Exchange } from "../components/Exchange";
@@ -34,11 +34,11 @@ export function ServicePage({
           <h1>
             {copy.title.split("\n")[0]}
             <br />
-            <em>{copy.title.split("\n")[1]}</em>
+            <span>{copy.title.split("\n")[1]}</span>
           </h1>
           <p>{copy.description}</p>
           <button className="button porcelain" onClick={() => setEnquiry(true)}>
-            {copy.cta} <ArrowUpRight size={17} />
+            {copy.cta}
           </button>
         </div>
         <div className="service-image photo-frame">
@@ -52,12 +52,8 @@ export function ServicePage({
         </div>
       </section>
       <section className="service-process section-wrap">
-        <span className="eyebrow">PERSONAL GUIDANCE. A CLEARER PATH.</span>
-        <h2>
-          A thoughtful approach
-          <br />
-          <em>to what comes next.</em>
-        </h2>
+        <span className="eyebrow">SERVICE STEPS</span>
+        <h2>{copy.label}: what to expect</h2>
         <div className="process-list">
           {copy.steps.map((step, i) => (
             <div key={step}>
@@ -69,9 +65,9 @@ export function ServicePage({
         </div>
         <div className="enquiry-panel">
           <div>
-            <span className="eyebrow">LET’S START WITH YOU</span>
-            <h3>What do you have in mind?</h3>
-            <p>No pressure. Just a real conversation.</p>
+            <span className="eyebrow">ENQUIRY</span>
+            <h3>Share your plans or questions</h3>
+            <p>Include your goals, questions, or preferred timing.</p>
           </div>
           <form
             onSubmit={(e) => {
@@ -97,7 +93,7 @@ export function ServicePage({
               maxLength={5000}
             />
             <button className="button steel" type="submit">
-              Let’s talk <ArrowRight size={16} />
+              Let’s talk
             </button>
           </form>
         </div>
@@ -126,52 +122,46 @@ export function Resources() {
   return (
     <>
       <section className="page-intro section-wrap">
-        <span className="eyebrow">THE LOCAL PERSPECTIVE</span>
+        <span className="eyebrow">CALGARY REAL ESTATE</span>
         <h1>
-          Know the city.
+          Local stories and information
           <br />
-          <em>Make your own story.</em>
+          for your next move
         </h1>
         <p>
-          Neighbourhood notes, everyday discoveries, and a little guidance for
-          whatever comes next.
+          Browse neighbourhood stories and information about buying, selling,
+          and the Calgary market.
         </p>
       </section>
       <section className="resources-content section-wrap">
         <Stories />
         <div className="resource-guides">
           <a href="/buy">
-            <span className="eyebrow">THE BUYER’S PERSPECTIVE</span>
+            <span className="eyebrow">BUYING A HOME</span>
             <h3>
-              Before you find the home,
+              Buyer services and
               <br />
-              find your priorities.
+              next steps
             </h3>
-            <span className="text-link">
-              Explore buying <ArrowUpRight size={17} />
-            </span>
+            <span className="text-link">Explore buying</span>
           </a>
           <a href="/sell">
-            <span className="eyebrow">THE SELLER’S PERSPECTIVE</span>
+            <span className="eyebrow">SELLING A HOME</span>
             <h3>
-              A considered move
+              Seller services and
               <br />
-              starts with a clear plan.
+              next steps
             </h3>
-            <span className="text-link">
-              Explore selling <ArrowUpRight size={17} />
-            </span>
+            <span className="text-link">Explore selling</span>
           </a>
           <a href="/contact">
-            <span className="eyebrow">THE MARKET CONVERSATION</span>
+            <span className="eyebrow">CALGARY MARKET</span>
             <h3>
-              Curious about your
+              Questions about
               <br />
-              corner of Calgary?
+              the local market
             </h3>
-            <span className="text-link">
-              Ask Sam about the market <ArrowUpRight size={17} />
-            </span>
+            <span className="text-link">Ask Sam about the market</span>
           </a>
         </div>
       </section>
@@ -190,46 +180,46 @@ export function About() {
           />
         </div>
         <div>
-          <span className="eyebrow">MEET YOUR CALGARY CONNECTION</span>
+          <span className="eyebrow">CALGARY REAL ESTATE</span>
           <h1>
-            I’m Sam.
+            Sam Wolves
             <br />
-            <em>Let’s make it personal.</em>
+            Buying and selling homes
           </h1>
           <p>
-            A home is part of your story. I believe finding the right one starts
-            with getting to know the person behind the move.
+            I work with people buying, selling, or exploring real estate in
+            Calgary.
           </p>
           <p>
-            Real conversations. Local perspective. A clear next step. That’s how
-            I approach real estate, and how I’d like to work with you.
+            We can discuss your priorities, your questions, and the next steps
+            for your move.
           </p>
           <a className="button porcelain" href="/contact">
-            Let’s connect <ArrowUpRight size={17} />
+            Contact Sam
           </a>
           <span className="meet-signature">Sam Wolves</span>
         </div>
       </section>
       <section className="about-values section-wrap">
-        <span className="eyebrow">WHAT MATTERS</span>
+        <span className="eyebrow">SERVICES</span>
         <h2>
-          Less pressure.
+          Buying and selling
           <br />
-          <em>More perspective.</em>
+          support in Calgary
         </h2>
         <div className="pathways">
           {[
             [
-              "Personal from the start",
-              "Your priorities come before the property search.",
+              "Buying a home",
+              "Discuss your priorities, search criteria, and timing.",
             ],
             [
-              "Clear, honest conversations",
-              "The right questions. Understandable answers.",
+              "Selling a home",
+              "Discuss your property, questions, and plans for moving.",
             ],
             [
-              "A connection beyond the keys",
-              "Someone you can reach, whenever the next chapter calls.",
+              "Calgary market questions",
+              "Get in touch to discuss the local market and your goals.",
             ],
           ].map(([title, text]) => (
             <div className="pathway" key={title}>

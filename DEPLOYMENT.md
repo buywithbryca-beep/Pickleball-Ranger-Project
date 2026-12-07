@@ -158,3 +158,9 @@ Open the production `/card` URL directly on the handset. On iPhone Safari, use S
 After one successful online installation, the public static card and photo-bearing vCard can work offline. `/card/` and query-string variations fall back to the canonical cached card shell. Offline mode does not deliver SMS, save contacts to a server, run OCR, open remote websites/social accounts, or access KDABRA. Only the public card shell/assets are cached; API/authorization-bearing requests and private/no-store responses are excluded. Future Claude integration must preserve that boundary.
 
 If this workspace or builder account is suspended, an independently hosted `/card` and its home-screen installation continue while the external host/domain remain active. Manus Preview/editing stop; no existing RoyalSTR, Supabase, KDABRA or Twilio service is hosted inside this frontend.
+
+## Website typography review route
+
+The current build includes `/design/typography`, with direct static route output and a Vercel rewrite. It is a public design-review UI, not an access-controlled private screen; it has no production navigation link, is noindex, and is omitted from the sitemap. To review a specific direction use `?direction=01`, `02`, `03`, or `04`. The normal homepage has no design controls and uses provisional Swiss Modernist until the owner selects a direction.
+
+All four website typefaces are self-hosted under `/fonts/`, with their licenses in `docs/fonts/`. Keep these assets in the deployed `dist/`; no external font CDN, provider key, paid service or new environment variable is required. Existing Railway/Render/Vercel instructions and account-suspension behavior are unchanged.

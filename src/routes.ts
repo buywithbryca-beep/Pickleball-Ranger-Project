@@ -1,5 +1,11 @@
 export const routes = [
   {
+    path: "/design/typography",
+    title: "Website Typography Directions | Sam Wolves",
+    description:
+      "Four architectural typography directions for Sam Wolves’ public website. Design review only.",
+  },
+  {
     path: "/connect",
     title: "Save Sam Wolves’ Contact | Public Contact Exchange",
     description:
@@ -13,9 +19,9 @@ export const routes = [
   },
   {
     path: "/",
-    title: "Sam Wolves | Calgary Real Estate, Personally",
+    title: "Sam Wolves | Calgary Real Estate — Buy, Sell, Invest",
     description:
-      "A personal approach to Calgary real estate. Buy, sell, and invest with a clear plan and a local perspective.",
+      "Calgary real estate with Sam Wolves. Discuss buying, selling, investing, short-term rentals, neighbourhoods and your next property.",
   },
   {
     path: "/buy",
@@ -51,7 +57,7 @@ export const routes = [
     path: "/about",
     title: "Meet Sam Wolves | Calgary Real Estate",
     description:
-      "Meet Sam Wolves, your personal Calgary real estate connection. Local perspective. Real conversations. Your next chapter.",
+      "Meet Sam Wolves, Calgary REALTOR®. Contact Sam to discuss a property search, home sale or investment.",
   },
   {
     path: "/contact",
@@ -104,9 +110,9 @@ export const serviceCopy: Record<
 > = {
   buy: {
     label: "BUYING IN CALGARY",
-    title: "A home for your\nnext chapter.",
+    title: "Buying a home\nin Calgary.",
     description:
-      "The right home is about more than an address. Let’s find the place that feels right for your life, your priorities, and your future.",
+      "Compare neighbourhoods, property types and your budget. Work with Sam on the search, viewings, offers and the steps to closing.",
     steps: [
       "Start with your priorities",
       "Explore the neighbourhoods",
@@ -115,10 +121,10 @@ export const serviceCopy: Record<
     cta: "Talk about your next home",
   },
   sell: {
-    label: "SELLING WITH INTENTION",
-    title: "Your next move,\nthoughtfully made.",
+    label: "SELLING IN CALGARY",
+    title: "Selling your\nCalgary property.",
     description:
-      "A considered strategy. A home presented at its best. Personal guidance from our first conversation to the handover.",
+      "Discuss pricing, preparation and presentation, then plan the marketing, offers and timing of your sale.",
     steps: [
       "Understand your home and goals",
       "Prepare a thoughtful presentation",
@@ -127,10 +133,10 @@ export const serviceCopy: Record<
     cta: "Plan your home sale",
   },
   invest: {
-    label: "INVESTING WITH PERSPECTIVE",
-    title: "Look beyond\nthe front door.",
+    label: "INVESTING IN CALGARY",
+    title: "Property investment\nin Calgary.",
     description:
-      "Great questions come before great investments. Explore property fit, carrying costs, and potential with your goals at the centre.",
+      "Review property fit, purchase and carrying costs, rental assumptions and your ownership goals before making a decision.",
     steps: [
       "Define your investment goals",
       "Evaluate property fundamentals",
@@ -140,7 +146,7 @@ export const serviceCopy: Record<
   },
   "short-term-rentals": {
     label: "SHORT-TERM RENTAL OPPORTUNITIES",
-    title: "A different way\nto own opportunity.",
+    title: "Short-term rental\nproperties.",
     description:
       "Explore what makes a property work for short stays—from its location and guest experience to local requirements and operating realities.",
     steps: [

@@ -2,10 +2,12 @@ import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { Contact } from "./pages/Contact";
 import { MobileCard } from "./pages/MobileCard";
+import { TypographyReview } from "./pages/TypographyReview";
 import { About, Resources, ServicePage } from "./pages/RealEstate";
 import { Workspace } from "./pages/Workspace";
 import { serviceCopy } from "./routes";
 export function App({ path = "/" }: { path?: string }) {
+  if (path === "/design/typography") return <TypographyReview />;
   if (path === "/card") return <MobileCard />;
   if (path === "/contact" || path === "/connect") return <Contact />;
   if (path === "/intelligence") return <Workspace path="/workspace" />;
@@ -29,12 +31,8 @@ export function App({ path = "/" }: { path?: string }) {
   else
     content = (
       <section className="not-found">
-        <span className="eyebrow">A DIFFERENT DIRECTION</span>
-        <h1>
-          Let’s get you
-          <br />
-          <em>back home.</em>
-        </h1>
+        <span className="eyebrow">PAGE NOT FOUND</span>
+        <h1>Page not found.</h1>
         <p>The page you’re looking for isn’t here.</p>
         <a className="button steel" href="/">
           Return to Sam’s website

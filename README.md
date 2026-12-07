@@ -4,7 +4,7 @@ A portable real-estate website and digital business card for Sam Wolves. The fro
 
 ## What this project is—and is not
 
-The public experience includes real-estate pages, dedicated lead-funnel landing pages, a recipient contact page, and a digital card that preserves Sam’s supplied Canva artwork as a raster image with interactive hotspots. Photography, the supplied hero video, thumbnails, and card images are served from local `public/media` files—not Manus storage runtime URLs.
+The public experience includes a one-page real-estate website, retained service/funnel landing pages, a recipient contact page, and a standalone full-screen digital card using the unchanged supplied Canva background, Sam’s original photograph and live accessible controls. Photography, the supplied hero video, thumbnails, and card images are served from local `public/media` files—not Manus storage runtime URLs.
 
 The workspace is an explicitly labelled, gated **preview**. Its gate is not authentication, its examples are not real records, and it is not a rebuilt KDABRA product. Production auth, records, extraction, SMS, and storage are disconnected. Claude will connect the existing RoyalSTR Supabase auth/database/storage, KDABRA Intelligence, and Twilio infrastructure through the integration boundary described in [TECHNICAL_HANDOFF.md](TECHNICAL_HANDOFF.md).
 
@@ -45,11 +45,13 @@ These are validation commands to run; this README is not evidence that they pass
 
 | Routes | Purpose |
 | --- | --- |
-| `/` | Main real-estate website |
+| `/` | One-page real-estate website: buy, sell, invest, Sam, resources, short-term rentals and contact |
+| `/design/typography` | Noindex live review of Inter Tight, Manrope Light, Space Grotesk and Sora; not public navigation |
 | `/buy`, `/sell`, `/invest` | Buyer, seller, and investor services |
 | `/resources`, `/short-term-rentals`, `/about` | Resources, rental opportunities, and Sam’s introduction |
-| `/contact` | Public recipient page: save Sam’s contact, exchange details, call, text, and approved shortcuts; no login or app installation required |
-| `/card` | Original Canva card raster, with QR, contact export/import, exchange, and action hotspots |
+| `/connect` (legacy `/contact`) | Public recipient page: save Sam’s contact, exchange details, call, text, and approved shortcuts; no login or app installation required |
+| `/card` | Standalone one-screen home-screen application with original Canva foundation, original Sam photo, QR, VCF, scan/import, one entry field and eight unlabeled icons |
+| `/intelligence` | Future private KDABRA entry, currently an alias of the disconnected example workspace |
 | `/landing/buy`, `/landing/sell`, `/landing/invest`, `/landing/short-term-rentals` | Dedicated lead-funnel pages |
 | `/workspace`, `/workspace/walkthrough`, `/workspace/contacts`, `/workspace/follow-ups` | Preview-only workspace, behind a demo boundary—not production authentication |
 
@@ -90,4 +92,8 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel, Render, Railway, and suspension b
 
 ## Delivered verification
 
-The frontend passes typechecking, mocked unit tests, and static builds. All 17 routes return content-bearing HTML through the independent static server, and unknown routes return 404. See docs/VERIFICATION.md for remaining real-device and deployment checks. Source is synced to the owner-selected GitHub repository above. No production backend or external host deployment is included.
+The frontend passes typechecking, mocked unit tests, and static builds. All 20 application routes return content-bearing HTML through the independent static server, and unknown routes return 404. See docs/VERIFICATION.md for remaining real-device and deployment checks. Source is synced to the owner-selected GitHub repository above. No production backend or external host deployment is included.
+
+## Four website typography directions
+
+Open `/design/typography` and choose 01–04. Each option changes the live one-page site below, using the same supplied film, photographs, content and Midnight Steel palette. A query such as `?direction=02` restores a chosen review. The ordinary `/` homepage has no comparison toolbar; it uses Swiss Modernist as a provisional baseline pending the owner's choice. All font binaries and open licenses are committed locally; no runtime font CDN or additional environment variables are needed. See [the review guide](docs/WEBSITE_REVIEW_GUIDE.md) and [font sources](docs/FONT_SOURCES.md).

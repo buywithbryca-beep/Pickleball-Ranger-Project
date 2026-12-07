@@ -1,38 +1,32 @@
-import { useRef, useState } from "react";
-import {
-  ArrowDown,
-  ArrowRight,
-  ArrowUpRight,
-  Play,
-  Pause,
-  MapPin,
-  Compass,
-  KeyRound,
-  TrendingUp,
-} from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Play, Pause, MapPin } from "lucide-react";
 import { ConnectBanner } from "../components/Layout";
 import { settings, safeExternalUrl } from "../config";
 import { Dialog } from "../components/Dialog";
+import { Exchange } from "../components/Exchange";
+import type { LeadPayload } from "../lib/contracts";
+
 export const stories = [
   {
     image: "/media/thumb-1.webp",
     category: "NEIGHBOURHOODS",
-    title: "The Calgary you haven’t met yet.",
-    text: "A closer look at the places that make this city feel like home.",
+    title: "Getting to know Calgary.",
+    text: "Explore Calgary neighbourhoods and talk with Sam about the areas that fit your search.",
   },
   {
     image: "/media/thumb-2.webp",
-    category: "LIFE & REAL ESTATE",
-    title: "Build a life. Not just a portfolio.",
-    text: "Making room for your goals, in real estate and beyond.",
+    category: "PROPERTY & LIFESTYLE",
+    title: "The city beyond the property.",
+    text: "Local places, daily routines, and the things to consider alongside a property’s floor plan.",
   },
   {
     image: "/media/thumb-3.webp",
-    category: "THE LOCAL EDIT",
-    title: "Good food. Great company. Calgary.",
-    text: "Exploring the city, one local favourite at a time.",
+    category: "AROUND CALGARY",
+    title: "A closer look at local life.",
+    text: "A collection of Sam’s supplied Calgary stories. Ask Sam for the full video or a local recommendation.",
   },
 ];
+
 export function Stories() {
   const [story, setStory] = useState<number | null>(null);
   const youtube = safeExternalUrl(settings.youtube);
@@ -52,9 +46,8 @@ export function Stories() {
               </span>
             </div>
             <span className="eyebrow">{item.category}</span>
-            <h3>
-              {item.title} <ArrowUpRight size={18} />
-            </h3>
+            <h3>{item.title}</h3>
+            <span className="story-action">View story</span>
           </button>
         ))}
       </div>
@@ -73,13 +66,13 @@ export function Stories() {
               rel="noopener noreferrer"
               href={youtube}
             >
-              Watch on Sam’s channel <ArrowUpRight size={18} />
+              Watch on Sam’s channel
             </a>
           ) : (
             <>
-              <p className="notice">The full video isn’t available here yet.</p>
-              <a className="text-link" href="/contact">
-                Ask Sam about Calgary <ArrowRight size={16} />
+              <p className="notice">The full video isn’t linked yet.</p>
+              <a className="text-link" href="/connect">
+                Ask Sam about Calgary
               </a>
             </>
           )}
@@ -88,12 +81,80 @@ export function Stories() {
     </>
   );
 }
+
+const services: {
+  n: string;
+  id: string;
+  title: string;
+  text: string;
+  details: string[];
+  cta: string;
+  intent: LeadPayload["intent"];
+}[] = [
+  {
+    n: "01",
+    id: "buy",
+    title: "Buy.",
+    text: "Start with the way you want to live. Narrow the search by neighbourhood, property type and budget.",
+    details: [
+      "Neighbourhood & property search",
+      "Viewings & offer preparation",
+      "Conditions & closing coordination",
+    ],
+    cta: "Discuss buying",
+    intent: "buy",
+  },
+  {
+    n: "02",
+    id: "sell",
+    title: "Sell.",
+    text: "Build a plan around your property and your timing, from preparation and pricing through to offers.",
+    details: [
+      "Pricing & preparation",
+      "Property presentation & marketing",
+      "Offers & next steps",
+    ],
+    cta: "Discuss selling",
+    intent: "sell",
+  },
+  {
+    n: "03",
+    id: "invest",
+    title: "Invest.",
+    text: "Consider the property as a whole: purchase costs, location, rental assumptions and your ownership plans.",
+    details: [
+      "Property & location fit",
+      "Costs & ownership considerations",
+      "Long-term & short-stay questions",
+    ],
+    cta: "Discuss investing",
+    intent: "invest",
+  },
+];
+
 export function Home() {
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [enquiry, setEnquiry] = useState<LeadPayload["intent"] | null>(null);
+  useEffect(() => {
+    const media = video.current;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      setReducedMotion(preference.matches);
+      if (!media) return;
+      if (preference.matches) {
+        media.pause();
+        setPaused(true);
+      } else void media.play().catch(() => setPaused(true));
+    };
+    update();
+    preference.addEventListener("change", update);
+    return () => preference.removeEventListener("change", update);
+  }, []);
   return (
     <>
-      <section className="hero">
+      <section className="hero" aria-labelledby="website-headline">
         <video
           ref={video}
           className="hero-video"
@@ -103,168 +164,214 @@ export function Home() {
           playsInline
           preload="metadata"
           poster="/media/hero-poster.jpg"
+          aria-hidden="true"
+          onPause={() => setPaused(true)}
+          onPlay={() => setPaused(false)}
         >
           <source src="/media/hero.mp4" type="video/mp4" />
         </video>
         <div className="hero-shade" />
         <div className="hero-content">
-          <span className="eyebrow">
-            <span className="fine-line" /> CALGARY, ALBERTA
-          </span>
-          <h1>
-            Real estate.
-            <br />
-            <em>More personal.</em>
+          <div className="hero-location">
+            <span className="eyebrow">CALGARY, ALBERTA</span>
+            <span className="fine-line" />
+          </div>
+          <h1 id="website-headline">
+            <span>Calgary</span>
+            <span>real estate.</span>
           </h1>
           <p>
-            A city full of possibility. A home that feels like you.
+            Buying, selling and investing.
             <br />
-            Let’s find your next chapter, together.
+            Work directly with Sam Wolves.
           </p>
           <div className="hero-actions">
-            <a className="button porcelain" href="/buy">
-              Find your next home <ArrowUpRight size={18} />
+            <a className="button porcelain" href="#services">
+              Explore real estate services
             </a>
-            <a className="hero-text-link" href="/about">
-              Meet Sam <ArrowRight size={16} />
+            <a className="hero-text-link" href="#sam">
+              Meet Sam
             </a>
           </div>
         </div>
         <div className="hero-bottom">
-          <a href="#next-chapter">
-            A NEW PERSPECTIVE <ArrowDown size={16} />
-          </a>
+          <a href="#services">BUY / SELL / INVEST</a>
           <span>
-            <MapPin size={15} /> Rooted in Calgary. Focused on you.
+            <MapPin size={13} /> SAM WOLVES · REALTOR®
           </span>
-          <button
-            onClick={() => {
-              if (paused) void video.current?.play();
-              else video.current?.pause();
-              setPaused(!paused);
-            }}
-            aria-label={
-              paused ? "Play background video" : "Pause background video"
-            }
-          >
-            {paused ? <Play size={15} /> : <Pause size={15} />}
-          </button>
+          {!reducedMotion && (
+            <button
+              onClick={() => {
+                if (paused)
+                  void video.current?.play().catch(() => setPaused(true));
+                else video.current?.pause();
+              }}
+              aria-label={
+                paused ? "Play background video" : "Pause background video"
+              }
+            >
+              {paused ? <Play size={14} /> : <Pause size={14} />}
+            </button>
+          )}
         </div>
-        <div className="hero-caption">YOUR CITY. YOUR STORY.</div>
+        <div className="hero-caption" aria-hidden="true">
+          51° N / 114° W
+        </div>
       </section>
-      <section id="next-chapter" className="chapter section-wrap">
+
+      <section
+        id="services"
+        className="chapter section-wrap"
+        aria-labelledby="services-heading"
+      >
         <div className="section-heading">
           <div>
-            <span className="eyebrow">WHERE DO YOU WANT TO GO?</span>
-            <h2>
-              Your next chapter
+            <span className="eyebrow section-index">
+              01 / REAL ESTATE SERVICES
+            </span>
+            <h2 id="services-heading">
+              A plan for
               <br />
-              <em>starts here.</em>
+              your property.
             </h2>
           </div>
           <p>
-            Whether you’re putting down roots, making a move,
-            <br className="desktop-only" /> or seeing the bigger picture, I’m
-            here to help.
+            Decide what matters. Understand the options.
+            <br className="desktop-only" /> Move forward with a clear next step.
           </p>
         </div>
         <div className="pathways">
-          {[
-            {
-              n: "01",
-              title: "Buy a home",
-              desc: "Find your place in a city of possibilities.",
-              link: "/buy",
-              Icon: KeyRound,
-            },
-            {
-              n: "02",
-              title: "Sell your home",
-              desc: "Make your next move with intention.",
-              link: "/sell",
-              Icon: Compass,
-            },
-            {
-              n: "03",
-              title: "Invest with clarity",
-              desc: "See the potential. Understand the possibilities.",
-              link: "/invest",
-              Icon: TrendingUp,
-            },
-          ].map(({ n, title, desc, link, Icon }) => (
-            <a href={link} className="pathway" key={n}>
+          {services.map((service) => (
+            <article id={service.id} className="pathway" key={service.id}>
               <div className="pathway-top">
-                <span>{n}</span>
-                <Icon size={24} strokeWidth={1.1} />
+                <span>{service.n}</span>
+                <span>CALGARY REAL ESTATE</span>
               </div>
-              <h3>{title}</h3>
-              <p>{desc}</p>
-              <span className="pathway-link">
-                EXPLORE <ArrowUpRight size={18} />
-              </span>
-            </a>
+              <h3>{service.title}</h3>
+              <p>{service.text}</p>
+              <ul>
+                {service.details.map((detail) => (
+                  <li key={detail}>{detail}</li>
+                ))}
+              </ul>
+              <button
+                className="pathway-link"
+                onClick={() => setEnquiry(service.intent)}
+              >
+                {service.cta}
+              </button>
+            </article>
           ))}
         </div>
       </section>
-      <section className="meet-section grain">
+
+      <section
+        id="sam"
+        className="meet-section grain"
+        aria-labelledby="sam-heading"
+      >
         <div className="meet-portrait">
           <img
-            src="/media/sam-portrait.webp"
-            alt="Sam Wolves, photographed in a black suit"
+            src="/media/sam-card-portrait.webp"
+            alt="Sam Wolves, original supplied photograph"
             loading="lazy"
           />
-          <span className="portrait-caption">SAM WOLVES · REALTOR</span>
+          <span className="portrait-caption">SAM WOLVES / CALGARY</span>
         </div>
         <div className="meet-copy">
-          <span className="eyebrow">A REAL PERSON. A PERSONAL APPROACH.</span>
-          <h2>
-            More than an agent.
+          <span className="eyebrow section-index">02 / YOUR REALTOR®</span>
+          <h2 id="sam-heading">
+            Meet
             <br />
-            <em>Your Calgary connection.</em>
+            Sam Wolves.
           </h2>
           <p>
-            Real estate is personal. It’s where life happens, where goals take
-            shape, and where the next chapter begins.
+            Buying or selling starts with a conversation about your property,
+            your priorities and your timing.
           </p>
           <p>
-            I’m Sam. I believe in real conversations, clear direction, and
-            getting to know what matters to you—before we talk about what’s on
-            the market.
+            Work directly with Sam to explore Calgary neighbourhoods, prepare
+            for a sale, or consider your next property investment.
           </p>
-          <a className="button outline-light" href="/about">
-            Get to know Sam <ArrowUpRight size={18} />
+          <a className="button outline-light" href="#contact">
+            Start a conversation
           </a>
-          <div className="meet-signature">Sam Wolves</div>
+          <span className="realtor-line">
+            SAM WOLVES <span>REALTOR® · CALGARY, ALBERTA</span>
+          </span>
         </div>
       </section>
-      <section className="local-section section-wrap">
+
+      <section
+        id="resources"
+        className="local-section section-wrap"
+        aria-labelledby="resources-heading"
+      >
         <div className="section-heading">
           <div>
-            <span className="eyebrow">BEYOND THE LISTINGS</span>
-            <h2>
-              A little more local.
+            <span className="eyebrow section-index">03 / CALGARY NOTES</span>
+            <h2 id="resources-heading">
+              Get to know
               <br />
-              <em>A lot more Calgary.</em>
+              the city.
             </h2>
           </div>
-          <a className="text-link" href="/resources">
-            Explore the local edit <ArrowUpRight size={18} />
-          </a>
+          <p>
+            Neighbourhoods, property and everyday life.
+            <br className="desktop-only" /> A few perspectives from around
+            Calgary.
+          </p>
         </div>
         <Stories />
+        <div className="market-conversation">
+          <span>Questions about your neighbourhood or the market?</span>
+          <button className="text-link" onClick={() => setEnquiry("general")}>
+            Ask Sam
+          </button>
+        </div>
       </section>
-      <section className="rental-strip section-wrap">
-        <span className="eyebrow">A DIFFERENT KIND OF OPPORTUNITY</span>
-        <h3>
-          Thinking short-term rentals?
-          <br />
-          <em>Let’s look at the bigger picture.</em>
-        </h3>
-        <a className="text-link" href="/short-term-rentals">
-          Explore the possibilities <ArrowUpRight size={18} />
-        </a>
+
+      <section
+        id="rentals"
+        className="rental-strip section-wrap"
+        aria-labelledby="rental-heading"
+      >
+        <span className="eyebrow section-index">
+          04 / PROPERTY OPPORTUNITIES
+        </span>
+        <div>
+          <h2 id="rental-heading">Short-term rentals.</h2>
+          <p>
+            Explore location, property fit, operating costs and the local
+            requirements to review before buying.
+          </p>
+        </div>
+        <button
+          className="text-link"
+          onClick={() => setEnquiry("short_term_rental")}
+        >
+          Discuss a rental property
+        </button>
       </section>
       <ConnectBanner />
+      {enquiry && (
+        <Dialog
+          title={
+            enquiry === "buy"
+              ? "Discuss buying in Calgary"
+              : enquiry === "sell"
+                ? "Plan a property sale"
+                : enquiry === "invest"
+                  ? "Discuss a property investment"
+                  : enquiry === "short_term_rental"
+                    ? "Discuss a short-term rental"
+                    : "Ask Sam about Calgary"
+          }
+          onClose={() => setEnquiry(null)}
+        >
+          <Exchange intent={enquiry} source="website" />
+        </Dialog>
+      )}
     </>
   );
 }

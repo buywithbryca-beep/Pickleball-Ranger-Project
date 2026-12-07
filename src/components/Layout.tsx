@@ -1,15 +1,11 @@
 import { useState, type ReactNode } from "react";
-import {
-  ArrowUpRight,
-  Menu,
-  X,
-  MapPin,
-  Instagram,
-  Youtube,
-  Facebook,
-  ArrowRight,
-} from "lucide-react";
+import { Menu, X, MapPin, Instagram, Youtube, Facebook } from "lucide-react";
 import { profile, settings, safeExternalUrl } from "../config";
+import { Dialog } from "./Dialog";
+import { Exchange } from "./Exchange";
+
+export type WebsiteDirection = "swiss" | "minimal" | "editorial" | "executive";
+
 export function Brand({ light = false }: { light?: boolean }) {
   return (
     <a
@@ -61,25 +57,30 @@ export function SocialLinks() {
 }
 export function Header({ path = "/" }: { path?: string }) {
   const [open, setOpen] = useState(false);
+  const home = path === "/";
   return (
     <header className="site-header">
       <div className="header-inner">
         <Brand />
         <nav aria-label="Main navigation" className={open ? "open" : ""}>
           {[
-            ["Buy", "/buy"],
-            ["Sell", "/sell"],
-            ["Invest", "/invest"],
-            ["Resources", "/resources"],
-            ["Meet Sam", "/about"],
-          ].map(([label, url]) => (
-            <a key={url} href={url} className={path === url ? "active" : ""}>
+            ["Buy", "buy"],
+            ["Sell", "sell"],
+            ["Invest", "invest"],
+            ["Resources", "resources"],
+            ["Meet Sam", "sam"],
+          ].map(([label, id]) => (
+            <a
+              key={id}
+              href={`${home ? "" : "/"}#${id}`}
+              onClick={() => setOpen(false)}
+            >
               {label}
             </a>
           ))}
         </nav>
-        <a className="header-cta" href="/contact">
-          Let’s connect <ArrowUpRight size={16} />
+        <a className="header-cta" href={`${home ? "" : "/"}#contact`}>
+          Contact Sam
         </a>
         <button
           className="mobile-menu icon-button"
@@ -93,45 +94,36 @@ export function Header({ path = "/" }: { path?: string }) {
     </header>
   );
 }
-export function Footer() {
+export function Footer({ path = "/" }: { path?: string }) {
+  const sectionPrefix = path === "/" ? "" : "/";
   return (
     <footer className="site-footer">
       <div className="footer-main">
         <div>
           <Brand light />
-          <p>
-            Local perspective. Personal guidance.
-            <br />A better way to make your next move.
-          </p>
+          <p>Buying, selling and investing in Calgary.</p>
           <SocialLinks />
         </div>
         <div>
-          <span className="eyebrow">YOUR NEXT CHAPTER</span>
-          <a href="/buy">Buy a home</a>
-          <a href="/sell">Sell your home</a>
-          <a href="/invest">Invest in Calgary</a>
-          <a href="/short-term-rentals">Short-term rentals</a>
+          <span className="eyebrow">REAL ESTATE</span>
+          <a href={`${sectionPrefix}#buy`}>Buying</a>
+          <a href={`${sectionPrefix}#sell`}>Selling</a>
+          <a href={`${sectionPrefix}#invest`}>Investing</a>
+          <a href={`${sectionPrefix}#rentals`}>Short-term rentals</a>
         </div>
         <div>
-          <span className="eyebrow">LET’S TALK</span>
+          <span className="eyebrow">CONTACT</span>
           <a href={`tel:${profile.phone}`}>{profile.displayPhone}</a>
           <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          <a href="/card">
-            Digital business card <ArrowUpRight size={14} />
-          </a>
-          <a href="/workspace">
-            KDABRA Lite <ArrowUpRight size={14} />
-          </a>
+          <a href="/connect">Save Sam’s contact</a>
         </div>
       </div>
       <div className="footer-bottom">
-        <span>
-          © {new Date().getFullYear()} Sam Wolves. All rights reserved.
-        </span>
+        <span>© {new Date().getFullYear()} Sam Wolves</span>
         <span>
           <MapPin size={13} /> Calgary, Alberta
         </span>
-        <span>Real estate. More personal.</span>
+        <span>REALTOR®</span>
       </div>
     </footer>
   );
@@ -139,35 +131,55 @@ export function Footer() {
 export function Layout({
   children,
   path,
+  direction = "swiss",
 }: {
   children: ReactNode;
   path: string;
+  direction?: WebsiteDirection;
 }) {
   return (
-    <>
+    <div
+      className={`architectural-site direction-${direction}`}
+      data-website-direction={direction}
+    >
       <a href="#main" className="skip-link">
         Skip to content
       </a>
       <Header path={path} />
       <main id="main">{children}</main>
-      <Footer />
-    </>
+      <Footer path={path} />
+    </div>
   );
 }
 export function ConnectBanner() {
+  const [open, setOpen] = useState(false);
   return (
-    <section className="connect-banner grain">
+    <section id="contact" className="connect-banner grain">
       <div>
-        <span className="eyebrow">GOOD THINGS START WITH A CONVERSATION</span>
+        <span className="eyebrow section-index">05 / CONTACT</span>
         <h2>
-          Let’s talk about
+          Let’s discuss
           <br />
-          <em>your next move.</em>
+          your property.
         </h2>
+        <div className="contact-direct">
+          <a href={`tel:${profile.phone}`}>{profile.displayPhone}</a>
+          <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
       </div>
-      <a className="button porcelain" href="/contact">
-        Connect with Sam <ArrowRight size={18} />
-      </a>
+      <div className="contact-action">
+        <button className="button porcelain" onClick={() => setOpen(true)}>
+          Send an enquiry
+        </button>
+        <a className="text-link" href="/connect">
+          Save Sam’s contact
+        </a>
+      </div>
+      {open && (
+        <Dialog title="Contact Sam Wolves" onClose={() => setOpen(false)}>
+          <Exchange intent="general" source="website" />
+        </Dialog>
+      )}
     </section>
   );
 }

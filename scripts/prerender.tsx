@@ -33,6 +33,7 @@ for (const route of [
   },
 ]) {
   const privateRoute =
+    route.path.startsWith("/design/") ||
     route.path.startsWith("/workspace") ||
     route.path === "/intelligence" ||
     route.path === "/card" ||
@@ -65,7 +66,7 @@ for (const route of [
 await writeFile(
   "dist/robots.txt",
   origin
-    ? `User-agent: *\nAllow: /\nDisallow: /workspace\nDisallow: /intelligence\nDisallow: /card\nSitemap: ${origin}/sitemap.xml\n`
+    ? `User-agent: *\nAllow: /\nDisallow: /design/\nDisallow: /workspace\nDisallow: /intelligence\nDisallow: /card\nSitemap: ${origin}/sitemap.xml\n`
     : "User-agent: *\nDisallow: /\n",
 );
 await writeFile(
@@ -75,6 +76,7 @@ await writeFile(
       ? routes
           .filter(
             (r) =>
+              !r.path.startsWith("/design/") &&
               !r.path.startsWith("/workspace") &&
               r.path !== "/card" &&
               r.path !== "/intelligence",

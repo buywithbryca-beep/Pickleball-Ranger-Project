@@ -10,7 +10,7 @@ During Manus development, the existing managed `origin` is retained for checkpoi
 
 ## Experience map
 
-- Public real estate: `/`, `/buy`, `/sell`, `/invest`, `/resources`, `/short-term-rentals`, `/about`.
+- One-page public real estate: `/` (section navigation). Retained dedicated routes: `/buy`, `/sell`, `/invest`, `/resources`, `/short-term-rentals`, `/about`.
 - Recipient contact page: `/connect` (legacy `/contact` remains an alias), accessible without login or installation. Saving Sam’s contact is primary; exchange, call, text, website, and approved social destinations are secondary.
 - Standalone digital business card: `/card`, with unchanged Canva background, original Sam photo, original card fonts, live accessible controls, fullscreen QR to `/connect`, one expandable entry field, and exactly eight unlabeled monochrome shortcuts. `MobileCard` bypasses the website layout.
 - Lead-funnel pages: `/landing/buy`, `/landing/sell`, `/landing/invest`, `/landing/short-term-rentals`.
@@ -142,10 +142,20 @@ The final card rasters were re-exported after installing the exact GFS Didot and
 
 ## Card architecture correction and review boundary
 
-The owner rejected combining the mobile card and public website. `src/pages/MobileCard.tsx` and its scoped stylesheet now implement a single-screen owner interface with no website header/footer, services, marketing, lead alerts, or dashboards. The public website is retained unchanged at `/` for this review stage. The recipient page has no link to the owner's card or workspace tools. The globe opens `/`; KDABRA opens the configured existing URL or `/intelligence`. No production auth is implied by the alias or installability.
+The owner rejected combining the mobile card and public website. `src/pages/MobileCard.tsx` and its scoped stylesheet now implement a single-screen owner interface with no website header/footer, services, marketing, lead alerts, or dashboards. The public website was retained unchanged during the card-first review stage. The subsequent owner request authorizes the architectural typography exploration described below. The recipient page has no link to the owner's card or workspace tools. The globe opens `/`; KDABRA opens the configured existing URL or `/intelligence`. No production auth is implied by the alias or installability.
 
 `public/card.webmanifest` owns installation, starting at `/card`, with `/card` scope. The service worker is registered only in the production card build and precaches the public static shell, actual emitted JS/CSS, original card media, vCard photo, local fonts and icons. The prerender script injects bundle URLs and a build-specific cache identifier. Card navigation variants fall back to the canonical static shell offline. Cache writes are awaited; old card caches are removed. Authorization-bearing requests, private/no-store responses, APIs, `/connect`, and private workspace responses are not cached. Keep the shell public and static; do not embed authenticated records in prerendered HTML or add private endpoints to the cache. Contacts and drafts remain in memory only.
 
 Native Web Share may decline vCard files on some handsets; the implemented fallback downloads the photo-bearing vCard. Camera permissions/OCR still require existing production integration and real-device verification. Missing social accounts keep their card icon and explain that no destination is linked; do not invent accounts.
 
 The requested next stage is a one-page public website with a contemporary architectural identity. Explore Inter Tight/Helvetica Neue, Manrope Light, Space Grotesk and Sora as four distinct typography directions, keeping Midnight Steel, with no italic second headline or generic luxury slogans. This does not change the Canva card typography. The owner must see/review the actual standalone mobile card before substantial work continues on the website or other experiences.
+
+## Architectural public website stage
+
+`src/website.css` scopes the website type system to `.architectural-site`; the four direction keys are `swiss`, `minimal`, `editorial`, and `executive`. The exact Inter Tight, Manrope, Space Grotesk and Sora variable fonts are local, with license/provenance in `docs/fonts/` and `docs/FONT_SOURCES.md`. No added environment values or provider integration is needed.
+
+`/` is now a one-page site with fragment navigation, service enquiry dialogs using the existing lead adapter, original supplied hero video and thumbnails, Sam introduction, resource stories, short-term rental enquiry, and direct contact. The existing dedicated service and lead-funnel routes remain. The public footer no longer exposes owner `/card` or example-workspace links; it links to recipient `/connect`. Card, recipient, and intelligence source/assets remain unchanged in this website stage.
+
+`/design/typography` is a noindex review route; it changes the complete live website's typography via accessible buttons and preserves the selected 01–04 direction in the URL query. It is excluded from the production sitemap, has no public-navigation link, and is not an authenticated/private route. The ordinary homepage provisionally uses Swiss Modernist; obtain the owner's choice before treating that as final. No hosting publication was requested.
+
+Decorative arrow links, the rejected personal-approach slogan, and italic second headline lines have been removed from public real-estate UI. Functional media controls and existing form controls remain. No production backup workflow or other repository was modified; the unrelated backup-run screenshot was not treated as authorization to access or change that infrastructure.
