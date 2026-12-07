@@ -40,3 +40,8 @@
 - [x] Keep contact/consultation actions in the header and hero rather than restoring section 05. Preserve honest disconnected submission behavior and no fictitious appointment confirmations or listing data.
 - [x] Keep `/card`, `/connect`, `/intelligence`, original media and existing service/funnel URLs intact. No new backend, APIs, auth, paid services or competing CRM. Self-host every added image and record its source; do not label generic property imagery as live or verified Sam listings.
 - [x] Save full source to the approved GitHub repository and refresh the portable source archive, without production publication.
+
+## Website portrait compositing correction
+
+- [x] Replace the muddy grey rectangular portrait fade with a clean transparent cutout from Sam's original supplied pixels. Do not regenerate, retouch or replace Sam; preserve original/card assets and remove the body-erasing CSS masks.
+- [x] Keep the approved page structure and removed sections unchanged; check the corrected actual hero at desktop/mobile sizes, then save source to both repositories and refresh the portable archive. No provider, backend, environment variables or hosting publication.

@@ -171,3 +171,9 @@ The historical `/design/typography` URL now renders the supplied layout, has no 
 The three local property images are category/search illustrations, not MLS records, verified Calgary properties or live listings. Public labels are “Explore Homes”, “Explore Properties”, and “Request Listings”. Clicking a category opens a relevant consented enquiry; there are no invented addresses/prices/availability. Image/license provenance is in `docs/PROPERTY_IMAGE_SOURCES.md`. Claude must wire actual authorized inventory before presenting real listing results.
 
 Original Sam files and card/recipient/intelligence components remain unchanged; no new provider, backend, environment variable or paid service was added. Hosting/deployment independence remains the same.
+
+## Portrait compositing correction
+
+The homepage now uses `/media/sam-website-cutout.png`, a separate 944×993 RGBA file. The previous grey rectangular portrait plus broad horizontal/vertical CSS masks caused the rejected muddy blend. Both masks are removed; CSS uses `object-fit: contain` with bottom alignment so Sam stays opaque and his outline, hands and suit are not dissolved into the skyline. A local OpenCV foreground mask only changed alpha; all RGB values match `sam-card-portrait.webp` exactly. No generative image edit, external image/AI service, retouching, recolouring, invented content or replacement likeness was used.
+
+`docs/WEBSITE_PORTRAIT.md` records source and preparation. `scripts/prepare-website-portrait.py` is optional authoring support, not a Python/build/runtime requirement. The committed PNG ships with static assets and works on Railway, Render and Vercel. No new environment variables, backend calls or account dependency. The card and original media remain untouched.

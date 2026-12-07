@@ -271,7 +271,7 @@ export function Home() {
         <div className="reference-hero-wash" />
         <div className="reference-portrait">
           <img
-            src="/media/sam-card-portrait.webp"
+            src="/media/sam-website-cutout.png"
             alt="Sam Wolves, original supplied photograph"
             fetchPriority="high"
           />

@@ -57,3 +57,9 @@ Because the owner reported a mismatch with the attached design, the corrected ac
 The original Sam photo/card media, card stylesheet/component/manifest/worker, and recipient/intelligence source remain unchanged. No production service, external host publication or integration test is claimed.
 
 Production build passed with all 20 application routes plus a separate 404. The independently served build returned HTTP 200 for all 20 routes, correct homepage service/property counts and working fragment targets, a noindex legacy review URL, and an actual HTTP 404 for unknown paths. Preview root readiness returned HTTP 200. Git confirmed the card/recipient/intelligence components and card PWA files were unchanged in this correction.
+
+## Website portrait compositing correction
+
+After the owner reported the bad photo blend, the homepage switched to a true-alpha PNG and removed all portrait CSS masks. Local source/output comparison confirms the 944×993 PNG has **exactly the same RGB pixels** as the original card portrait; only alpha differs. Studio-corner samples are transparent and the suit sample is fully opaque. No source/card image was overwritten.
+
+Actual rendered desktop (1440×1000), mobile (390×844), and narrow mobile (320×700) hero checks passed: cutout loaded, image and container masks both `none`, fit `contain`, and no document horizontal overflow. The desktop/mobile actual renders were visually inspected to confirm the large grey block is gone and Sam is not faded into the skyline. TypeScript, all **38 tests**, production build, and whitespace checks passed. The added regression test covers the local PNG and absence of mask-image declarations. The PNG is a bundled static asset; no production service or publication is involved.

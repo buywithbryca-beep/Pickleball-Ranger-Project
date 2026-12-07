@@ -11,3 +11,5 @@ The property row uses representative search-category photos, not live inventory.
 Sam's original photograph and supplied Calgary media are preserved. The man in the screenshot is not used. `/card`, `/connect`, and `/intelligence` remain separate and unchanged.
 
 All fonts/images are self-hosted. No new environment variables, runtime provider, paid service or backend was added. The source can still deploy independently to Railway, Render or Vercel; DEPLOYMENT.md documents exact instructions and the builder-account suspension boundary. Claude still connects the existing Supabase/Twilio/KDABRA services.
+
+Portrait correction: the homepage now uses `sam-website-cutout.png`, with the grey studio background removed and no CSS masks across Sam. Original face/suit RGB pixels are preserved exactly; the original/card images are untouched. See `WEBSITE_PORTRAIT.md`.
