@@ -1,13 +1,13 @@
 import { Layout } from "./components/Layout";
-import { Home } from "./pages/Home";
+import { ReferenceWebsite } from "./pages/Home";
 import { Contact } from "./pages/Contact";
 import { MobileCard } from "./pages/MobileCard";
-import { TypographyReview } from "./pages/TypographyReview";
 import { About, Resources, ServicePage } from "./pages/RealEstate";
 import { Workspace } from "./pages/Workspace";
 import { serviceCopy } from "./routes";
 export function App({ path = "/" }: { path?: string }) {
-  if (path === "/design/typography") return <TypographyReview />;
+  if (path === "/" || path === "/design/typography")
+    return <ReferenceWebsite />;
   if (path === "/card") return <MobileCard />;
   if (path === "/contact" || path === "/connect") return <Contact />;
   if (path === "/intelligence") return <Workspace path="/workspace" />;
@@ -21,8 +21,7 @@ export function App({ path = "/" }: { path?: string }) {
   )
     return <Workspace path={path} />;
   let content;
-  if (path === "/") content = <Home />;
-  else if (path === "/about") content = <About />;
+  if (path === "/about") content = <About />;
   else if (path === "/resources") content = <Resources />;
   else if (serviceCopy[path.slice(1)])
     content = <ServicePage service={path.slice(1)} />;

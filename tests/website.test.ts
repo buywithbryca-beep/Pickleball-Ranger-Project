@@ -4,9 +4,6 @@ import { readFileSync, existsSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { App } from "../src/App";
-import { Layout } from "../src/components/Layout";
-import { Home } from "../src/pages/Home";
-import { typographyDirections } from "../src/pages/TypographyReview";
 import { routes } from "../src/routes";
 
 const renderRoute = (path: string) =>
@@ -16,35 +13,52 @@ const headingMarkup = (html: string) =>
     .map((match) => match[0])
     .join("");
 
-test("public homepage is one page with direct section navigation and no review toolbar", () => {
+test("homepage follows supplied portrait-left hero, four services, property row and retained Calgary notes", () => {
   const html = renderRoute("/");
   for (const id of [
+    "top",
     "services",
     "buy",
     "sell",
+    "market",
     "invest",
-    "sam",
+    "listings",
     "resources",
-    "rentals",
-    "contact",
   ])
     assert.ok(html.includes(`id="${id}"`), id);
-  for (const href of [
-    "#buy",
-    "#sell",
-    "#invest",
-    "#resources",
-    "#sam",
-    "#contact",
-  ])
-    assert.ok(html.includes(`href="${href}"`), href);
+  assert.equal((html.match(/class="reference-service"/g) || []).length, 4);
+  assert.equal((html.match(/class="reference-property"/g) || []).length, 3);
   assert.equal((html.match(/<h1/g) || []).length, 1);
-  assert.ok(!html.includes('class="typography-review"'));
+  assert.ok(html.includes("reference-portrait"));
+  assert.ok(html.includes("/media/sam-card-portrait.webp"));
   assert.ok(html.includes("/media/hero.mp4"));
   assert.ok(html.includes("/media/hero-poster.jpg"));
+  assert.ok(html.includes("Explore<br/>Properties"));
+  assert.ok(html.includes("Buy, Sell or Invest"));
 });
 
-test("public website headings and links have no italic second lines, removed slogan or decorative arrows", () => {
+test("removed homepage sections 02, 04 and 05 are absent without broken section links", () => {
+  const html = renderRoute("/");
+  for (const removed of [
+    'id="sam"',
+    'id="rentals"',
+    'id="contact"',
+    "02 / YOUR REALTOR",
+    "04 / PROPERTY OPPORTUNITIES",
+    "05 / CONTACT",
+    "meet-section",
+    "rental-strip",
+    "connect-banner",
+  ])
+    assert.ok(!html.includes(removed), removed);
+  for (const href of ["#sam", "#rentals", "#contact"])
+    assert.ok(!html.includes(`href="${href}"`), href);
+  assert.ok(html.includes('href="/about"'));
+  assert.ok(html.includes("Book a Consultation"));
+  assert.ok(html.includes('href="/connect"'));
+});
+
+test("public website has no italic second headlines, rejected copy or decorative link arrows", () => {
   for (const path of [
     "/",
     "/buy",
@@ -62,67 +76,42 @@ test("public website headings and links have no italic second lines, removed slo
   }
 });
 
-test("four live design directions use exact families and distinct hierarchy variables", () => {
-  assert.deepEqual(
-    typographyDirections.map((item) => item.font),
-    ["Inter Tight", "Manrope Light", "Space Grotesk", "Sora"],
-  );
-  const css = readFileSync("src/website.css", "utf8");
-  for (const direction of typographyDirections) {
-    const html = renderToStaticMarkup(
-      createElement(Layout, {
-        path: "/",
-        direction: direction.key,
-        children: createElement(Home),
-      }),
-    );
-    assert.ok(html.includes(`data-website-direction="${direction.key}"`));
-    assert.ok(css.includes(`.direction-${direction.key}`));
-  }
-  assert.ok(
-    css.includes("--heading-weight:300") ||
-      css.includes("--heading-weight: 300"),
-  );
-  assert.ok(
-    css.includes(".hero h1>span:last-child") ||
-      css.includes(".hero h1 > span:last-child"),
-  );
-});
-
-test("design review has four accessible direction buttons and is a declared separate route", () => {
+test("historical typography route resolves to current supplied design, without review controls or internal notes", () => {
   const html = renderRoute("/design/typography");
-  assert.equal((html.match(/aria-pressed="(?:true|false)"/g) || []).length, 4);
-  assert.equal((html.match(/aria-pressed="true"/g) || []).length, 1);
-  assert.ok(
-    html.includes("Review controls are not part of the public website."),
-  );
+  assert.ok(html.includes("reference-website"));
+  assert.ok(!html.includes("typography-options"));
+  assert.ok(!html.includes("DESIGN REVIEW"));
+  assert.ok(!html.includes("Review controls"));
   assert.ok(routes.some((route) => route.path === "/design/typography"));
-  const manifest = JSON.parse(readFileSync("public/manus-routes.json", "utf8"));
+  const homepage = renderRoute("/");
   assert.ok(
-    manifest.routes.some(
-      (route: { path: string }) => route.path === "/design/typography",
+    !/demo|placeholder|integration|backend|not connected|illustrative/i.test(
+      homepage,
     ),
   );
+  assert.ok(!/\$[0-9]|MLS|FOR SALE|AVAILABLE NOW/i.test(homepage));
 });
 
-test("font assets and licenses are local and no runtime font CDN is required", () => {
-  for (const font of ["inter-tight", "manrope", "space-grotesk", "sora"]) {
-    assert.ok(existsSync(`public/fonts/${font}-variable.ttf`));
-    assert.match(
-      readFileSync(`docs/fonts/OFL-${font}.txt`, "utf8"),
-      /SIL OPEN FONT LICENSE/i,
-    );
-  }
-  assert.ok(
-    !readFileSync("src/website.css", "utf8").includes("fonts.googleapis.com"),
-  );
+test("all reference font and representative property image assets are local", () => {
+  for (const file of ["gfs-didot.otf", "lato-regular.ttf"])
+    assert.ok(existsSync(`public/fonts/${file}`));
+  for (const image of [
+    "property-detached.jpg",
+    "property-interior.jpg",
+    "property-city.jpg",
+  ])
+    assert.ok(existsSync(`public/media/${image}`));
+  const css = readFileSync("src/reference-website.css", "utf8");
+  assert.ok(!css.includes("fonts.googleapis.com"));
+  assert.ok(css.includes(".reference-website"));
+  assert.ok(css.includes("repeat(4"));
 });
 
-test("card, recipient and intelligence do not inherit website typography or owner-tool links", () => {
+test("card, recipient and intelligence remain isolated and private tools are absent from public navigation", () => {
   for (const path of ["/card", "/connect", "/intelligence"]) {
     const html = renderRoute(path);
-    assert.ok(!html.includes("architectural-site"), path);
-    assert.ok(!html.includes("typography-review"), path);
+    assert.ok(!html.includes("reference-website"), path);
+    assert.ok(!html.includes("reference-header"), path);
   }
   const homepage = renderRoute("/");
   assert.ok(!homepage.includes('href="/card"'));

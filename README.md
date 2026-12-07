@@ -45,8 +45,8 @@ These are validation commands to run; this README is not evidence that they pass
 
 | Routes | Purpose |
 | --- | --- |
-| `/` | One-page real-estate website: buy, sell, invest, Sam, resources, short-term rentals and contact |
-| `/design/typography` | Noindex live review of Inter Tight, Manrope Light, Space Grotesk and Sora; not public navigation |
+| `/` | Supplied-layout website: portrait-left hero, consultation actions, four service columns, property searches and Calgary notes |
+| `/design/typography` | Legacy noindex review URL, now resolves to the current supplied layout without design controls |
 | `/buy`, `/sell`, `/invest` | Buyer, seller, and investor services |
 | `/resources`, `/short-term-rentals`, `/about` | Resources, rental opportunities, and Sam’s introduction |
 | `/connect` (legacy `/contact`) | Public recipient page: save Sam’s contact, exchange details, call, text, and approved shortcuts; no login or app installation required |
@@ -94,6 +94,8 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel, Render, Railway, and suspension b
 
 The frontend passes typechecking, mocked unit tests, and static builds. All 20 application routes return content-bearing HTML through the independent static server, and unknown routes return 404. See docs/VERIFICATION.md for remaining real-device and deployment checks. Source is synced to the owner-selected GitHub repository above. No production backend or external host deployment is included.
 
-## Four website typography directions
+## Supplied website layout
 
-Open `/design/typography` and choose 01–04. Each option changes the live one-page site below, using the same supplied film, photographs, content and Midnight Steel palette. A query such as `?direction=02` restores a chosen review. The ordinary `/` homepage has no comparison toolbar; it uses Swiss Modernist as a provisional baseline pending the owner's choice. All font binaries and open licenses are committed locally; no runtime font CDN or additional environment variables are needed. See [the review guide](docs/WEBSITE_REVIEW_GUIDE.md) and [font sources](docs/FONT_SOURCES.md).
+The user's latest attached layout supersedes the earlier font exploration. The current homepage uses Sam's real portrait on the left, headline/buttons on the right, four icon/service columns and three property-search photos, followed by the retained Calgary notes. Previous homepage sections 02 (Sam feature), 04 (rentals strip), and 05 (large contact band) are removed. Consultation actions remain in the header/hero; no replacement contact band is added.
+
+The normal homepage and old `/design/typography` bookmark have no comparison toolbar or internal development notes. The original self-hosted Didot/Lato families follow the supplied reference; earlier experimental font files remain portable source assets, not an outstanding design choice. Property images represent search categories rather than live listings; no prices, addresses or availability are fabricated. See [current layout decisions](docs/SUPPLIED_WEBSITE_LAYOUT.md), [review guide](docs/WEBSITE_REVIEW_GUIDE.md) and [property image sources](docs/PROPERTY_IMAGE_SOURCES.md).

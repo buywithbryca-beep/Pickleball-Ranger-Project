@@ -1,9 +1,19 @@
 import { useEffect, useRef, useState } from "react";
-import { Play, Pause, MapPin } from "lucide-react";
-import { ConnectBanner } from "../components/Layout";
-import { settings, safeExternalUrl } from "../config";
+import {
+  Play,
+  Pause,
+  House,
+  Tag,
+  ChartNoAxesCombined,
+  UsersRound,
+  CalendarDays,
+  Menu,
+  X,
+} from "lucide-react";
+import { settings, safeExternalUrl, profile } from "../config";
 import { Dialog } from "../components/Dialog";
-import { Exchange } from "../components/Exchange";
+import { WebsiteEnquiry } from "../components/WebsiteEnquiry";
+import { Brand, SocialLinks } from "../components/Layout";
 import type { LeadPayload } from "../lib/contracts";
 
 export const stories = [
@@ -82,61 +92,147 @@ export function Stories() {
   );
 }
 
-const services: {
-  n: string;
-  id: string;
-  title: string;
-  text: string;
-  details: string[];
-  cta: string;
-  intent: LeadPayload["intent"];
-}[] = [
+const serviceLinks = [
   {
-    n: "01",
     id: "buy",
-    title: "Buy.",
-    text: "Start with the way you want to live. Narrow the search by neighbourhood, property type and budget.",
-    details: [
-      "Neighbourhood & property search",
-      "Viewings & offer preparation",
-      "Conditions & closing coordination",
-    ],
-    cta: "Discuss buying",
-    intent: "buy",
+    title: "Buy a Home",
+    text: "Find the right property for your lifestyle.",
+    Icon: House,
+    intent: "buy" as const,
   },
   {
-    n: "02",
     id: "sell",
-    title: "Sell.",
-    text: "Build a plan around your property and your timing, from preparation and pricing through to offers.",
-    details: [
-      "Pricing & preparation",
-      "Property presentation & marketing",
-      "Offers & next steps",
-    ],
-    cta: "Discuss selling",
-    intent: "sell",
+    title: "Sell Your Home",
+    text: "Prepare your property with a clear selling plan.",
+    Icon: Tag,
+    intent: "sell" as const,
   },
   {
-    n: "03",
+    id: "market",
+    title: "Market Insights",
+    text: "Discuss Calgary neighbourhoods and market trends.",
+    Icon: ChartNoAxesCombined,
+    intent: "general" as const,
+  },
+  {
     id: "invest",
-    title: "Invest.",
-    text: "Consider the property as a whole: purchase costs, location, rental assumptions and your ownership plans.",
-    details: [
-      "Property & location fit",
-      "Costs & ownership considerations",
-      "Long-term & short-stay questions",
-    ],
-    cta: "Discuss investing",
-    intent: "invest",
+    title: "Invest in Real Estate",
+    text: "Explore properties that fit your investment plans.",
+    Icon: UsersRound,
+    intent: "invest" as const,
   },
 ];
+const propertySearches = [
+  {
+    image: "/media/property-detached.jpg",
+    title: "Detached homes",
+    alt: "Contemporary detached home exterior",
+    message: "I would like to explore detached home listings in Calgary.",
+  },
+  {
+    image: "/media/property-interior.jpg",
+    title: "Townhomes & family living",
+    alt: "Bright contemporary residential interior",
+    message:
+      "I would like to explore townhome and family home listings in Calgary.",
+  },
+  {
+    image: "/media/property-city.jpg",
+    title: "City condos",
+    alt: "Apartment living and a city outlook",
+    message: "I would like to explore condo listings in Calgary.",
+  },
+];
+
+type Enquiry = {
+  title: string;
+  intent: LeadPayload["intent"];
+  message?: string;
+};
+
+function ReferenceHeader() {
+  const [open, setOpen] = useState(false);
+  const [consultation, setConsultation] = useState(false);
+  return (
+    <header className="reference-header">
+      <div className="reference-header-inner">
+        <Brand />
+        <nav className={open ? "open" : ""} aria-label="Main navigation">
+          {[
+            ["Home", "#top"],
+            ["Listings", "#listings"],
+            ["Buying", "#buy"],
+            ["Selling", "#sell"],
+            ["About", "/about"],
+          ].map(([label, href]) => (
+            <a
+              key={label}
+              href={href}
+              onClick={() => setOpen(false)}
+              className={label === "Home" ? "active" : ""}
+            >
+              {label}
+            </a>
+          ))}
+          <button
+            onClick={() => {
+              setOpen(false);
+              setConsultation(true);
+            }}
+          >
+            Contact
+          </button>
+        </nav>
+        <button
+          className="reference-book"
+          onClick={() => setConsultation(true)}
+        >
+          Book a Consultation
+        </button>
+        <button
+          className="reference-menu"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+      </div>
+      {consultation && (
+        <WebsiteEnquiry onClose={() => setConsultation(false)} />
+      )}
+    </header>
+  );
+}
+
+export function ReferenceWebsite() {
+  return (
+    <div className="reference-website">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <div className="reference-masthead" id="top">
+        <ReferenceHeader />
+        <main id="main">
+          <Home />
+        </main>
+      </div>
+      <footer className="reference-footer">
+        <span>© {new Date().getFullYear()} Sam Wolves · REALTOR®</span>
+        <a href={`tel:${profile.phone}`}>{profile.displayPhone}</a>
+        <a href={`mailto:${profile.email}`}>{profile.email}</a>
+        <a href="/connect">Save Contact</a>
+        <SocialLinks />
+      </footer>
+    </div>
+  );
+}
 
 export function Home() {
   const video = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
-  const [enquiry, setEnquiry] = useState<LeadPayload["intent"] | null>(null);
+  const [enquiry, setEnquiry] = useState<Enquiry | null>(null);
   useEffect(() => {
     const media = video.current;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -152,225 +248,162 @@ export function Home() {
     preference.addEventListener("change", update);
     return () => preference.removeEventListener("change", update);
   }, []);
+  const consult = () =>
+    setEnquiry({ title: "Arrange a consultation", intent: "general" });
   return (
     <>
-      <section className="hero" aria-labelledby="website-headline">
-        <video
-          ref={video}
-          className="hero-video"
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          poster="/media/hero-poster.jpg"
-          aria-hidden="true"
-          onPause={() => setPaused(true)}
-          onPlay={() => setPaused(false)}
-        >
-          <source src="/media/hero.mp4" type="video/mp4" />
-        </video>
-        <div className="hero-shade" />
-        <div className="hero-content">
-          <div className="hero-location">
-            <span className="eyebrow">CALGARY, ALBERTA</span>
-            <span className="fine-line" />
-          </div>
-          <h1 id="website-headline">
-            <span>Calgary</span>
-            <span>real estate.</span>
-          </h1>
-          <p>
-            Buying, selling and investing.
-            <br />
-            Work directly with Sam Wolves.
-          </p>
-          <div className="hero-actions">
-            <a className="button porcelain" href="#services">
-              Explore real estate services
-            </a>
-            <a className="hero-text-link" href="#sam">
-              Meet Sam
-            </a>
-          </div>
+      <section className="reference-hero" aria-labelledby="reference-headline">
+        <div className="reference-city" aria-hidden="true">
+          <video
+            ref={video}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/media/hero-poster.jpg"
+            onPause={() => setPaused(true)}
+            onPlay={() => setPaused(false)}
+          >
+            <source src="/media/hero.mp4" type="video/mp4" />
+          </video>
         </div>
-        <div className="hero-bottom">
-          <a href="#services">BUY / SELL / INVEST</a>
-          <span>
-            <MapPin size={13} /> SAM WOLVES · REALTOR®
-          </span>
-          {!reducedMotion && (
-            <button
-              onClick={() => {
-                if (paused)
-                  void video.current?.play().catch(() => setPaused(true));
-                else video.current?.pause();
-              }}
-              aria-label={
-                paused ? "Play background video" : "Pause background video"
-              }
-            >
-              {paused ? <Play size={14} /> : <Pause size={14} />}
-            </button>
-          )}
-        </div>
-        <div className="hero-caption" aria-hidden="true">
-          51° N / 114° W
-        </div>
-      </section>
-
-      <section
-        id="services"
-        className="chapter section-wrap"
-        aria-labelledby="services-heading"
-      >
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow section-index">
-              01 / REAL ESTATE SERVICES
-            </span>
-            <h2 id="services-heading">
-              A plan for
-              <br />
-              your property.
-            </h2>
-          </div>
-          <p>
-            Decide what matters. Understand the options.
-            <br className="desktop-only" /> Move forward with a clear next step.
-          </p>
-        </div>
-        <div className="pathways">
-          {services.map((service) => (
-            <article id={service.id} className="pathway" key={service.id}>
-              <div className="pathway-top">
-                <span>{service.n}</span>
-                <span>CALGARY REAL ESTATE</span>
-              </div>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
-              <ul>
-                {service.details.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-              <button
-                className="pathway-link"
-                onClick={() => setEnquiry(service.intent)}
-              >
-                {service.cta}
-              </button>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section
-        id="sam"
-        className="meet-section grain"
-        aria-labelledby="sam-heading"
-      >
-        <div className="meet-portrait">
+        <div className="reference-hero-wash" />
+        <div className="reference-portrait">
           <img
             src="/media/sam-card-portrait.webp"
             alt="Sam Wolves, original supplied photograph"
-            loading="lazy"
+            fetchPriority="high"
           />
-          <span className="portrait-caption">SAM WOLVES / CALGARY</span>
         </div>
-        <div className="meet-copy">
-          <span className="eyebrow section-index">02 / YOUR REALTOR®</span>
-          <h2 id="sam-heading">
-            Meet
+        <div className="reference-hero-copy">
+          <span className="reference-eyebrow">CALGARY REAL ESTATE</span>
+          <h1 id="reference-headline">
+            Buy, Sell or Invest
             <br />
-            Sam Wolves.
+            with Confidence
+          </h1>
+          <p>
+            Local perspective, clear guidance, and a
+            <br className="reference-desktop-break" /> client-first approach to
+            real estate in Calgary.
+          </p>
+          <div className="reference-hero-actions">
+            <a className="reference-button filled" href="#listings">
+              Explore Homes
+            </a>
+            <button className="reference-button outlined" onClick={consult}>
+              <CalendarDays size={22} strokeWidth={1.5} />
+              Book a Consultation
+            </button>
+          </div>
+        </div>
+        {!reducedMotion && (
+          <button
+            className="reference-video-toggle"
+            aria-label={
+              paused ? "Play background video" : "Pause background video"
+            }
+            onClick={() => {
+              if (paused)
+                void video.current?.play().catch(() => setPaused(true));
+              else video.current?.pause();
+            }}
+          >
+            {paused ? <Play size={13} /> : <Pause size={13} />}
+          </button>
+        )}
+      </section>
+      <section
+        className="reference-services"
+        id="services"
+        aria-label="Real estate services"
+      >
+        {serviceLinks.map(({ id, title, text, Icon, intent }) => (
+          <button
+            key={id}
+            id={id}
+            className="reference-service"
+            onClick={() =>
+              setEnquiry({
+                title:
+                  title === "Market Insights"
+                    ? "Ask about the Calgary market"
+                    : title,
+                intent,
+              })
+            }
+          >
+            <Icon size={47} strokeWidth={1.25} />
+            <h2>{title}</h2>
+            <p>{text}</p>
+          </button>
+        ))}
+      </section>
+      <section
+        className="reference-listings"
+        id="listings"
+        aria-labelledby="listings-heading"
+      >
+        <div className="reference-listings-heading">
+          <h2 id="listings-heading">
+            Explore
+            <br />
+            Properties
           </h2>
           <p>
-            Buying or selling starts with a conversation about your property,
-            your priorities and your timing.
+            Request a selection
+            <br />
+            tailored to your search.
           </p>
-          <p>
-            Work directly with Sam to explore Calgary neighbourhoods, prepare
-            for a sale, or consider your next property investment.
-          </p>
-          <a className="button outline-light" href="#contact">
-            Start a conversation
-          </a>
-          <span className="realtor-line">
-            SAM WOLVES <span>REALTOR® · CALGARY, ALBERTA</span>
-          </span>
-        </div>
-      </section>
-
-      <section
-        id="resources"
-        className="local-section section-wrap"
-        aria-labelledby="resources-heading"
-      >
-        <div className="section-heading">
-          <div>
-            <span className="eyebrow section-index">03 / CALGARY NOTES</span>
-            <h2 id="resources-heading">
-              Get to know
-              <br />
-              the city.
-            </h2>
-          </div>
-          <p>
-            Neighbourhoods, property and everyday life.
-            <br className="desktop-only" /> A few perspectives from around
-            Calgary.
-          </p>
-        </div>
-        <Stories />
-        <div className="market-conversation">
-          <span>Questions about your neighbourhood or the market?</span>
-          <button className="text-link" onClick={() => setEnquiry("general")}>
-            Ask Sam
+          <button
+            onClick={() =>
+              setEnquiry({ title: "Request property listings", intent: "buy" })
+            }
+          >
+            Request Listings
           </button>
         </div>
-      </section>
-
-      <section
-        id="rentals"
-        className="rental-strip section-wrap"
-        aria-labelledby="rental-heading"
-      >
-        <span className="eyebrow section-index">
-          04 / PROPERTY OPPORTUNITIES
-        </span>
-        <div>
-          <h2 id="rental-heading">Short-term rentals.</h2>
-          <p>
-            Explore location, property fit, operating costs and the local
-            requirements to review before buying.
-          </p>
+        <div className="reference-property-grid">
+          {propertySearches.map((property) => (
+            <button
+              className="reference-property"
+              key={property.title}
+              onClick={() =>
+                setEnquiry({
+                  title: `Explore ${property.title.toLowerCase()}`,
+                  intent: "buy",
+                  message: property.message,
+                })
+              }
+            >
+              <img src={property.image} alt={property.alt} loading="lazy" />
+              <span>{property.title}</span>
+            </button>
+          ))}
         </div>
-        <button
-          className="text-link"
-          onClick={() => setEnquiry("short_term_rental")}
-        >
-          Discuss a rental property
-        </button>
       </section>
-      <ConnectBanner />
+      <section
+        className="reference-notes"
+        id="resources"
+        aria-labelledby="notes-heading"
+      >
+        <div className="reference-notes-heading">
+          <div>
+            <span className="reference-eyebrow">AROUND CALGARY</span>
+            <h2 id="notes-heading">Get to know the city.</h2>
+          </div>
+          <a href="/resources">Explore Calgary notes</a>
+        </div>
+        <Stories />
+      </section>
       {enquiry && (
-        <Dialog
-          title={
-            enquiry === "buy"
-              ? "Discuss buying in Calgary"
-              : enquiry === "sell"
-                ? "Plan a property sale"
-                : enquiry === "invest"
-                  ? "Discuss a property investment"
-                  : enquiry === "short_term_rental"
-                    ? "Discuss a short-term rental"
-                    : "Ask Sam about Calgary"
-          }
+        <WebsiteEnquiry
+          title={enquiry.title}
+          intent={enquiry.intent}
+          message={enquiry.message}
           onClose={() => setEnquiry(null)}
-        >
-          <Exchange intent={enquiry} source="website" />
-        </Dialog>
+        />
       )}
     </>
   );

@@ -2,6 +2,7 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { App } from "./App";
 import "./styles.css";
 import "./website.css";
+import "./reference-website.css";
 import "./pages/mobile-card.css";
 if (window.location.pathname.replace(/\/$/, "") === "/card") {
   if (!document.querySelector('link[rel="manifest"]')) {

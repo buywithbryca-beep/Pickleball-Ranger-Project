@@ -1,9 +1,9 @@
 export const routes = [
   {
     path: "/design/typography",
-    title: "Website Typography Directions | Sam Wolves",
+    title: "Sam Wolves | Website Layout Review",
     description:
-      "Four architectural typography directions for Sam Wolves’ public website. Design review only.",
+      "The current supplied-layout website for Sam Wolves. Legacy review address.",
   },
   {
     path: "/connect",

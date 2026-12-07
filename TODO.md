@@ -25,10 +25,18 @@
 - [x] Explore the user's four website typography directions: 01 Swiss Modernist (Helvetica Neue or Inter Tight), bold/compact/left-aligned; 02 Architectural Minimalism (Manrope Light), generous spacing/understated; 03 Contemporary Editorial (Space Grotesk), distinctive/youthful/modern without a tech-startup feel; 04 Modern Executive (Sora), structured/clean/professional. No italicized second headline. No generic luxury slogans. Typography introduces the new architectural personality; the card retains the approved Canva typography. The supplied Calgary sunset reference applies to the website, not Sam's card.
 - [ ] Claude connects the future private `/intelligence` assistant, alerts, contacts, follow-ups and walkthroughs to existing auth/permissions/Supabase/Twilio/KDABRA. Do not put these tools or notifications on `/card` or rebuild the backend.
 
-## Website typography exploration — current request
+## Website typography exploration — superseded history
 
 - [x] Remove “A REAL PERSON. A PERSONAL APPROACH.” from the public website. Remove decorative arrow treatments from website navigation, text links, service links, and calls to action; use clear labels, rules/underlines, and visible focus/hover states instead.
 - [x] Make the four typography directions genuinely distinct using their exact self-hosted font families, weights, tracking and hierarchy—not font names applied to the same generic layout. Provide a live review page, separate from the ordinary public homepage. Keep the same existing supplied hero background/video and Midnight Steel palette across directions.
 - [x] Keep `/card`, `/connect`, and `/intelligence` separate and unchanged by website typography. No new backend, production auth, database, API provider, or CRM. Retain the existing lead-exchange adapters and all standalone funnel routes for Claude.
 - [x] Save all source/fonts/licenses/documentation to the user-selected GitHub repository and update the portable source archive. No hosting publication requested.
-- [ ] Obtain the user's typography choice (01–04). Swiss Modernist is the provisional homepage baseline only; the four live directions are review alternatives, not four separate public websites.
+- [x] Typography exploration superseded by the user's attached-layout instruction. Follow the supplied visual layout rather than requesting another typography choice. The historical comparison route is not part of the public homepage.
+
+## Supplied website layout — current correction
+
+- [x] Follow the attached layout: horizontal SW/Sam Wolves header, original Sam portrait large on the left, Calgary background, headline and two actions on the right, four equal icon/service columns, then a three-image featured-property row. Keep Midnight Steel/Porcelain; no decorative link arrows or italic split-headlines. Do not use the illustrative man in the reference.
+- [x] Remove homepage section 02 (Sam/about feature), 04 (short-term rentals strip), and 05 (large contact band). Do not replace them with equivalent long sections. Retain existing section 03 Calgary notes below the reference composition because the user did not request removing it; remove distracting numeric labels.
+- [x] Keep contact/consultation actions in the header and hero rather than restoring section 05. Preserve honest disconnected submission behavior and no fictitious appointment confirmations or listing data.
+- [x] Keep `/card`, `/connect`, `/intelligence`, original media and existing service/funnel URLs intact. No new backend, APIs, auth, paid services or competing CRM. Self-host every added image and record its source; do not label generic property imagery as live or verified Sam listings.
+- [x] Save full source to the approved GitHub repository and refresh the portable source archive, without production publication.

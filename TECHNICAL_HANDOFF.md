@@ -159,3 +159,15 @@ The requested next stage is a one-page public website with a contemporary archit
 `/design/typography` is a noindex review route; it changes the complete live website's typography via accessible buttons and preserves the selected 01–04 direction in the URL query. It is excluded from the production sitemap, has no public-navigation link, and is not an authenticated/private route. The ordinary homepage provisionally uses Swiss Modernist; obtain the owner's choice before treating that as final. No hosting publication was requested.
 
 Decorative arrow links, the rejected personal-approach slogan, and italic second headline lines have been removed from public real-estate UI. Functional media controls and existing form controls remain. No production backup workflow or other repository was modified; the unrelated backup-run screenshot was not treated as authorization to access or change that infrastructure.
+
+## Latest correction: use the supplied website layout
+
+This instruction supersedes the preceding four-direction exploration. `ReferenceWebsite` in `src/pages/Home.tsx` owns the root layout and bypasses the earlier generic Layout wrapper. `src/reference-website.css` scopes the supplied composition: horizontal brand/nav, left original Sam portrait and Calgary media, right headline and two CTAs, four icon/service columns, property-category image row, and retained Calgary notes. The original GFS Didot/Lato families match the reference's type treatment. No arrow links or italic headlines are reintroduced.
+
+Homepage sections 02 (Sam feature), 04 (rental strip), and 05 (large contact band) are deleted. The corresponding About/STR pages remain available through their existing routes. Header and hero consultation actions open `WebsiteEnquiry`, offering direct call/email and the existing `Exchange` lead flow, not a booking API or simulated appointment confirmation. Generic service-page header/footer links were adjusted to avoid the removed homepage anchors. The retained `ConnectBanner` component is only used by separate legacy service/resource/about routes, not `/`.
+
+The historical `/design/typography` URL now renders the supplied layout, has no review controls, remains noindex and is not linked publicly. Do not restore the abandoned typography-selection UI. The current UI contains no internal implementation notes.
+
+The three local property images are category/search illustrations, not MLS records, verified Calgary properties or live listings. Public labels are “Explore Homes”, “Explore Properties”, and “Request Listings”. Clicking a category opens a relevant consented enquiry; there are no invented addresses/prices/availability. Image/license provenance is in `docs/PROPERTY_IMAGE_SOURCES.md`. Claude must wire actual authorized inventory before presenting real listing results.
+
+Original Sam files and card/recipient/intelligence components remain unchanged; no new provider, backend, environment variable or paid service was added. Hosting/deployment independence remains the same.

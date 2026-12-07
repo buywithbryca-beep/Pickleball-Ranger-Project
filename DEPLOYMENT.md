@@ -164,3 +164,7 @@ If this workspace or builder account is suspended, an independently hosted `/car
 The current build includes `/design/typography`, with direct static route output and a Vercel rewrite. It is a public design-review UI, not an access-controlled private screen; it has no production navigation link, is noindex, and is omitted from the sitemap. To review a specific direction use `?direction=01`, `02`, `03`, or `04`. The normal homepage has no design controls and uses provisional Swiss Modernist until the owner selects a direction.
 
 All four website typefaces are self-hosted under `/fonts/`, with their licenses in `docs/fonts/`. Keep these assets in the deployed `dist/`; no external font CDN, provider key, paid service or new environment variable is required. Existing Railway/Render/Vercel instructions and account-suspension behavior are unchanged.
+
+## Supplied-layout correction
+
+The latest `/` follows the owner's attached composition, not the earlier typography review. `/design/typography` is now a legacy noindex alias to that layout, with no controls. Deploy the three added local `/media/property-*.jpg` search-category images along with all existing assets; source/license notes are committed. No environment variables or host settings change. Consultation/property requests reuse the existing disconnected lead adapter; they do not require or provision a booking/inventory provider.

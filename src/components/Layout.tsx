@@ -3,6 +3,7 @@ import { Menu, X, MapPin, Instagram, Youtube, Facebook } from "lucide-react";
 import { profile, settings, safeExternalUrl } from "../config";
 import { Dialog } from "./Dialog";
 import { Exchange } from "./Exchange";
+import { WebsiteEnquiry } from "./WebsiteEnquiry";
 
 export type WebsiteDirection = "swiss" | "minimal" | "editorial" | "executive";
 
@@ -58,6 +59,7 @@ export function SocialLinks() {
 export function Header({ path = "/" }: { path?: string }) {
   const [open, setOpen] = useState(false);
   const home = path === "/";
+  const [consultation, setConsultation] = useState(false);
   return (
     <header className="site-header">
       <div className="header-inner">
@@ -68,20 +70,20 @@ export function Header({ path = "/" }: { path?: string }) {
             ["Sell", "sell"],
             ["Invest", "invest"],
             ["Resources", "resources"],
-            ["Meet Sam", "sam"],
+            ["Meet Sam", "/about"],
           ].map(([label, id]) => (
             <a
               key={id}
-              href={`${home ? "" : "/"}#${id}`}
+              href={id.startsWith("/") ? id : `${home ? "" : "/"}#${id}`}
               onClick={() => setOpen(false)}
             >
               {label}
             </a>
           ))}
         </nav>
-        <a className="header-cta" href={`${home ? "" : "/"}#contact`}>
+        <button className="header-cta" onClick={() => setConsultation(true)}>
           Contact Sam
-        </a>
+        </button>
         <button
           className="mobile-menu icon-button"
           onClick={() => setOpen(!open)}
@@ -91,6 +93,9 @@ export function Header({ path = "/" }: { path?: string }) {
           {open ? <X /> : <Menu />}
         </button>
       </div>
+      {consultation && (
+        <WebsiteEnquiry onClose={() => setConsultation(false)} />
+      )}
     </header>
   );
 }
@@ -109,7 +114,7 @@ export function Footer({ path = "/" }: { path?: string }) {
           <a href={`${sectionPrefix}#buy`}>Buying</a>
           <a href={`${sectionPrefix}#sell`}>Selling</a>
           <a href={`${sectionPrefix}#invest`}>Investing</a>
-          <a href={`${sectionPrefix}#rentals`}>Short-term rentals</a>
+          <a href="/short-term-rentals">Short-term rentals</a>
         </div>
         <div>
           <span className="eyebrow">CONTACT</span>

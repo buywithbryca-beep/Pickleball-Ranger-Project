@@ -1,4 +1,6 @@
-# Public website — architectural typography exploration
+# Historical website typography exploration
+
+**Superseded:** the owner subsequently supplied a specific layout and asked to follow it. The current `/` uses that composition; no typography choice is pending. See `SUPPLIED_WEBSITE_LAYOUT.md` and `WEBSITE_REVIEW_GUIDE.md`. The historical comparison route resolves to the current layout without review controls.
 
 The December 7 website request authorizes a new public-website stage after the actual standalone card was shown. It does not constitute final approval of the card; `/card`, `/connect` and `/intelligence` retain their own interfaces. The Canva card typography is not replaced.
 
