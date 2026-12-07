@@ -78,3 +78,9 @@ The QR/vCard implementation works with the current host, and rendered QR decodin
 ## Listings opens landing-page hero — latest request
 
 - [x] Make the digital card's Listings button open the top of Sam's landing page, not the property-section anchor. Autoplay the existing supplied hero on arrival, muted and inline with browser/reduced-motion fallback; do not alter artwork, layout, original-speed card animation or backend integrations. Save the portable source and updated archive. Chromium mobile/desktop navigation and live autoplay checks passed at scrollY 0; reduced-motion fallback, all 47 tests, typecheck and static build passed. No new provider or environment variable.
+
+## Two SW passes and extended typewriter — latest request
+
+- [x] Let the exact approved SW animation loop around one more time: two complete plays at the original 1× pace, then hold the supplied final frame. Keep muted inline playback, immediately usable controls, tap-to-skip and reduced-motion/media-failure fallback. Extend the existing typewriter animation to roughly the same duration (about 20 seconds; the owner also permits about 15 seconds), then leave the full exact placeholder static. Stop typewriting while focused or typing. Do not change artwork, landing-page navigation, the website or backend/provider choices. Save portable source and archive. Actual Chromium timing/typing/skip/reduced-motion checks and all 50 tests/typecheck/build passed; focused independent review found no concrete defect.
+
+- [x] Make the typewriter placeholder font a little smaller because it is getting cut off in the resting text box. Preserve readable 16px editable text when the box expands and keep the existing card artwork/layout unchanged. Resting placeholder is 10px and wraps completely into two lines in actual native Chromium placeholder boxes at 390px and 320px; editable text remains 16px, expanded placeholder 12px.

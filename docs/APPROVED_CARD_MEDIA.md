@@ -37,9 +37,9 @@ Inspected native-resolution opening/final frames and a source contact sheet at 0
 
 ### Intro recommendation
 
-The owner rejected the fast-forwarded intro. Play the unchanged MP4 **once at `playbackRate = 1`**, muted and inline, preserving its original approximately ten-second pace, then retain the supplied final JPEG. Keep real HTML hotspots usable while it plays; tapping to skip should immediately show the final JPEG. Display the final JPEG immediately for reduced motion or playback failure. Do not loop, retime or trim the approved source.
+The owner rejected the fast-forwarded intro and subsequently requested one additional pass. Play the unchanged MP4 **twice at `playbackRate = 1`**, muted and inline, preserving its original approximately ten-second pace per pass (about twenty seconds total), then retain the supplied final JPEG. Keep real HTML hotspots usable while it plays; tapping to skip should immediately show the final JPEG. Display the final JPEG immediately for reduced motion or playback failure. Do not loop indefinitely, retime or trim the approved source. The typewriter repeats for about twenty seconds and then holds the full exact placeholder; focus/typing or reduced motion stops it.
 
-The earlier 5× implementation was a playback setting, not a modified file. It is superseded. The current 15-second stall safeguard permits complete normal-speed playback rather than stopping it after 2.5 seconds. The MP4 remains byte-identical; no retimed or trimmed derivative was created.
+The earlier 5× implementation was a playback setting, not a modified file. It is superseded. The current 30-second stall safeguard permits both normal-speed plays rather than stopping after the first pass or 2.5 seconds. The MP4 remains byte-identical; no retimed or trimmed derivative was created.
 
 ## Exact baked-in content
 
@@ -116,7 +116,7 @@ There is **no text-entry box, send arrow or reserved entry-field outline** in th
 
 Suggested placement for the separately requested minimalist HTML contact-exchange input: the unoccupied steel-coloured patch beneath Save Contact and above the footer, approximately **`(374, 1008, 310, 96)`**. This avoids the portrait, contact rows, Save Contact button and footer. It is a placement suggestion only; the supplied assets remain untouched.
 
-This patch is only about 155 CSS pixels wide on a 360-pixel-wide card, so the long placeholder will not fit as a normal one-line phrase at comfortable size. Keep the resting field minimalist, allow the requested typewriter to clip within the field rather than shrink the typography, and expand on focus into a mobile-keyboard-aware full-width input panel/bottom sheet. Do not permanently cover or move existing approved buttons; account for `visualViewport`/safe areas when expanded. The parent owns the actual component and mobile rendering tests.
+This patch is only about 155 CSS pixels wide on a 360-pixel-wide card. The owner explicitly requested a smaller typewriter font because the earlier one-line phrase was cut off: the resting placeholder now uses 10px type with wrapping and compact padding, while actual editable text remains 16px and the expanded placeholder remains 12px. This newer instruction supersedes the initial recommendation to retain clipping. Keep the field minimalist and expand on focus into the existing mobile-keyboard-aware full-width input panel. Do not permanently cover or move existing approved buttons; account for `visualViewport`/safe areas when expanded.
 
 ## Extraction command
 

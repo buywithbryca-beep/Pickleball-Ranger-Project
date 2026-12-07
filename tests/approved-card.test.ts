@@ -75,7 +75,37 @@ test("card introduction keeps trailing notes out of the name and preserves optio
 test("approved animation uses its original pace and is not cut off after two seconds", () => {
   const source = readFileSync("src/pages/MobileCard.tsx", "utf8");
   assert.ok(source.includes("video.playbackRate = 1;"));
-  assert.ok(source.includes("setTimeout(stop, 15000)"));
+  assert.ok(source.includes("const ANIMATION_WATCHDOG_MS = 30000;"));
+  assert.ok(source.includes("setTimeout(stop, ANIMATION_WATCHDOG_MS)"));
   assert.ok(!source.includes("video.playbackRate = 5"));
   assert.ok(!source.includes("setTimeout(stop, 2500)"));
+});
+
+test("SW animation repeats exactly once, then holds the final frame without an infinite loop", () => {
+  const source = readFileSync("src/pages/MobileCard.tsx", "utf8");
+  assert.ok(source.includes("const ANIMATION_PLAYS = 2;"));
+  assert.ok(source.includes("onEnded={completeAnimationPlay}"));
+  assert.ok(source.includes("completedPlays.current >= ANIMATION_PLAYS"));
+  assert.ok(source.includes("if (!video || finished.current) return;"));
+  assert.ok(source.includes("video.currentTime = 0;"));
+  const video = card().match(/<video[^>]*>/)?.[0] || "";
+  assert.ok(!/\bloop\b/.test(video));
+});
+
+test("typewriter repeats for twenty seconds, then stays static and does not restart its budget on focus changes", () => {
+  const source = readFileSync("src/pages/MobileCard.tsx", "utf8");
+  assert.ok(source.includes("const TYPEWRITER_DURATION_MS = 20000;"));
+  assert.ok(source.includes("typewriterStartedAt.current ??= Date.now();"));
+  assert.ok(source.includes("if (raw || expanded || preference.matches)"));
+  assert.ok(source.includes("if (remaining <= 0)"));
+  assert.ok(source.includes("setTimeout(finish, remaining)"));
+  assert.ok(source.includes("deleting ? 35 : 65"));
+  assert.ok(source.includes("clearTimeout(deadline)"));
+});
+
+test("resting typewriter is smaller and wraps without shrinking editable input text", () => {
+  const css = readFileSync("src/pages/mobile-card.css", "utf8");
+  assert.match(css, /\.approved-card-entry textarea::placeholder \{[^}]*font-size: 10px;/s);
+  assert.match(css, /\.approved-card-entry textarea \{[^}]*font-size: 16px;[^}]*white-space: pre-wrap;/s);
+  assert.match(css, /\.approved-card-entry\.expanded textarea::placeholder \{[^}]*font-size: 12px;/s);
 });

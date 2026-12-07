@@ -21,6 +21,9 @@ import { extractCardIntroduction, type ContactDraft } from "../lib/contact";
 import { prepareSamContactFile } from "../lib/vcard-sharing";
 
 const PLACEHOLDER = "Enter your name and phone number";
+const ANIMATION_PLAYS = 2;
+const TYPEWRITER_DURATION_MS = 20000;
+const ANIMATION_WATCHDOG_MS = 30000;
 const rect = (
   x: number,
   y: number,
@@ -68,6 +71,8 @@ export function MobileCard() {
   const entry = useRef<HTMLTextAreaElement>(null);
   const form = useRef<HTMLFormElement>(null);
   const finished = useRef(false);
+  const completedPlays = useRef(0);
+  const typewriterStartedAt = useRef<number | null>(null);
   const [intro, setIntro] = useState(false);
   const [tool, setTool] = useState<Tool>(null);
   const [raw, setRaw] = useState("");
@@ -90,6 +95,18 @@ export function MobileCard() {
     finished.current = true;
     media.current?.pause();
     setIntro(false);
+  }
+  function completeAnimationPlay() {
+    const video = media.current;
+    if (!video || finished.current) return;
+    completedPlays.current++;
+    if (completedPlays.current >= ANIMATION_PLAYS) {
+      endIntro();
+      return;
+    }
+    video.currentTime = 0;
+    silenceVideo();
+    void video.play().catch(endIntro);
   }
   function openTool(next: Tool) {
     endIntro();
@@ -124,6 +141,7 @@ export function MobileCard() {
     if (preference.matches) stop();
     else if (video) {
       finished.current = false;
+      completedPlays.current = 0;
       // Hydration alone does not reliably set the live muted property in WebKit.
       video.defaultMuted = true;
       video.muted = true;
@@ -132,8 +150,8 @@ export function MobileCard() {
       video.playbackRate = 1;
       setIntro(true);
       void video.play().catch(stop);
-      // Allow the complete normal-speed film; only stalled playback uses this guard.
-      timer = setTimeout(stop, 15000);
+      // Allow both complete normal-speed plays; keep a bounded failure fallback.
+      timer = setTimeout(stop, ANIMATION_WATCHDOG_MS);
     }
     preference.addEventListener("change", changed);
     const updateViewport = () => {
@@ -163,24 +181,49 @@ export function MobileCard() {
   }, []);
 
   useEffect(() => {
-    if (
-      raw ||
-      expanded ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (raw || expanded || preference.matches) {
+      setPlaceholder(PLACEHOLDER);
+      return;
+    }
+    typewriterStartedAt.current ??= Date.now();
+    const remaining = TYPEWRITER_DURATION_MS - (Date.now() - typewriterStartedAt.current);
+    if (remaining <= 0) {
       setPlaceholder(PLACEHOLDER);
       return;
     }
     let index = 0;
-    let timer: ReturnType<typeof setTimeout>;
+    let deleting = false;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     setPlaceholder("");
     const type = () => {
-      index++;
+      index += deleting ? -1 : 1;
       setPlaceholder(PLACEHOLDER.slice(0, index));
-      if (index < PLACEHOLDER.length) timer = setTimeout(type, 65);
+      if (index === PLACEHOLDER.length) {
+        deleting = true;
+        timer = setTimeout(type, 1100);
+      } else if (index === 0) {
+        deleting = false;
+        timer = setTimeout(type, 150);
+      } else {
+        timer = setTimeout(type, deleting ? 35 : 65);
+      }
     };
+    const finish = () => {
+      clearTimeout(timer);
+      setPlaceholder(PLACEHOLDER);
+    };
+    const deadline = setTimeout(finish, remaining);
+    const changed = () => {
+      if (preference.matches) finish();
+    };
+    preference.addEventListener("change", changed);
     timer = setTimeout(type, 150);
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+      clearTimeout(deadline);
+      preference.removeEventListener("change", changed);
+    };
   }, [raw, expanded]);
 
   function review(event: FormEvent) {
@@ -235,7 +278,7 @@ export function MobileCard() {
           preload="auto"
           poster="/media/digital-card-final.jpg"
           aria-hidden="true"
-          onEnded={endIntro}
+          onEnded={completeAnimationPlay}
           onError={endIntro}
           onLoadedMetadata={silenceVideo}
           onVolumeChange={silenceVideo}

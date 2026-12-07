@@ -61,7 +61,8 @@ with sync_playwright() as p:
                 page.wait_for_function('!document.querySelector(".approved-card-skip")')
                 assert page.locator('.approved-card-animation.playing').count() == 0
                 page.reload(wait_until='domcontentloaded')
-            page.wait_for_function('document.querySelector("video").ended', timeout=20000)
+            # The first ended event starts the requested second normal-speed pass.
+            page.wait_for_function('document.querySelector("video").ended && !document.querySelector(".approved-card-skip")', timeout=35000)
             assert page.locator('.approved-card-animation.playing').count() == 0
             assert page.locator('video').evaluate('v=>v.paused')
             art = page.locator('.approved-card').bounding_box()
