@@ -1,5 +1,17 @@
 export const routes = [
   {
+    path: "/connect",
+    title: "Save Sam Wolves’ Contact | Public Contact Exchange",
+    description:
+      "Save Sam’s contact, exchange details, or visit his website. No login or app needed.",
+  },
+  {
+    path: "/intelligence",
+    title: "KDABRA Lite | Private Workspace Preview",
+    description:
+      "Sam’s future private workspace preview. Authentication is not connected.",
+  },
+  {
     path: "/",
     title: "Sam Wolves | Calgary Real Estate, Personally",
     description:

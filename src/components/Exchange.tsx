@@ -71,11 +71,13 @@ const smsLabels = {
 };
 export function Exchange({
   initial,
+  initialText = "",
   source = "contact_page",
   intent,
   leadMessage,
 }: {
   initial?: ContactDraft;
+  initialText?: string;
   source?: ConnectionSource;
   intent?: LeadPayload["intent"];
   leadMessage?: string;
@@ -83,7 +85,7 @@ export function Exchange({
   const [stage, setStage] = useState<"entry" | "review" | "result">(
     initial ? "review" : "entry",
   );
-  const [raw, setRaw] = useState("");
+  const [raw, setRaw] = useState(initialText);
   const [draft, setDraft] = useState<ContactDraft>(
     initial || { name: "", phone: "" },
   );

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import { Camera, Upload, ArrowRight, Download, Share2 } from "lucide-react";
 import { Dialog } from "./Dialog";
@@ -11,11 +11,15 @@ export function SaveContact({
   className = "button steel",
   onStatus,
   id,
+  iconOnly = false,
+  icon,
 }: {
   share?: boolean;
   className?: string;
   onStatus?: (text: string) => void;
   id?: string;
+  iconOnly?: boolean;
+  icon?: ReactNode;
 }) {
   const [busy, setBusy] = useState(false),
     [error, setError] = useState("");
@@ -71,13 +75,25 @@ export function SaveContact({
   }
   return (
     <>
-      <button id={id} className={className} onClick={save} disabled={busy}>
-        {share ? <Share2 size={18} /> : <Download size={18} />}
-        {busy
-          ? "Preparing contact…"
-          : share
-            ? "Share contact file"
-            : "Save Contact"}
+      <button
+        id={id}
+        className={className}
+        onClick={save}
+        disabled={busy}
+        aria-label={share ? "Share my contact (.vcf)" : "Save Contact"}
+      >
+        {iconOnly ? (
+          icon || <Share2 size={34} />
+        ) : (
+          <>
+            {share ? <Share2 size={18} /> : <Download size={18} />}
+            {busy
+              ? "Preparing contact…"
+              : share
+                ? "Share contact file"
+                : "Save Contact"}
+          </>
+        )}
       </button>
       {error && !onStatus && (
         <p className="error" role="alert">

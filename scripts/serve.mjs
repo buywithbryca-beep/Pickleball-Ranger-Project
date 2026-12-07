@@ -8,6 +8,9 @@ const mime = {
   ".js": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json; charset=utf-8",
+  ".webmanifest": "application/manifest+json",
+  ".otf": "font/otf",
+  ".ttf": "font/ttf",
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".webp": "image/webp",
@@ -53,7 +56,11 @@ createServer(async (req, res) => {
     res.writeHead(code, {
       "Content-Type": mime[extname(path)] || "application/octet-stream",
       "Cache-Control":
-        extname(path) === ".html" ? "no-cache" : "public, max-age=3600",
+        extname(path) === ".html" ||
+        extname(path) === ".webmanifest" ||
+        path.endsWith("/card-sw.js")
+          ? "no-cache"
+          : "public, max-age=3600",
       "X-Content-Type-Options": "nosniff",
       "Referrer-Policy": "strict-origin-when-cross-origin",
     });

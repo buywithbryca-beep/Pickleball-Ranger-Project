@@ -1,12 +1,14 @@
 import { Layout } from "./components/Layout";
 import { Home } from "./pages/Home";
 import { Contact } from "./pages/Contact";
+import { MobileCard } from "./pages/MobileCard";
 import { About, Resources, ServicePage } from "./pages/RealEstate";
 import { Workspace } from "./pages/Workspace";
 import { serviceCopy } from "./routes";
 export function App({ path = "/" }: { path?: string }) {
-  if (path === "/contact" || path === "/card")
-    return <Contact card={path === "/card"} />;
+  if (path === "/card") return <MobileCard />;
+  if (path === "/contact" || path === "/connect") return <Contact />;
+  if (path === "/intelligence") return <Workspace path="/workspace" />;
   if (
     path === "/workspace" ||
     [

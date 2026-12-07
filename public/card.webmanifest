@@ -1,0 +1,25 @@
+{
+  "id": "/card",
+  "name": "Sam Wolves — Digital Business Card",
+  "short_name": "Sam Wolves",
+  "start_url": "/card",
+  "scope": "/card",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#203441",
+  "theme_color": "#203441",
+  "icons": [
+    {
+      "src": "/card-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/card-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

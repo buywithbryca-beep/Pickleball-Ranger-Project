@@ -67,6 +67,14 @@
     {
       "path": "/landing/short-term-rentals",
       "title": "Landing/Short Term Rentals"
+    },
+    {
+      "path": "/connect",
+      "title": "Public contact exchange"
+    },
+    {
+      "path": "/intelligence",
+      "title": "KDABRA Lite"
     }
   ]
 }

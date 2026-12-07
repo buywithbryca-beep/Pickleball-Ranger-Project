@@ -68,6 +68,14 @@
     {
       "source": "/landing/short-term-rentals",
       "destination": "/landing/short-term-rentals/index"
+    },
+    {
+      "source": "/connect",
+      "destination": "/connect/index"
+    },
+    {
+      "source": "/intelligence",
+      "destination": "/intelligence/index"
     }
   ]
 }

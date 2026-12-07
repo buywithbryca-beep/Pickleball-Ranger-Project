@@ -13,7 +13,7 @@ export const profile = {
 export const settings = {
   siteUrl: env.VITE_PUBLIC_SITE_URL || "",
   contactUrl: env.VITE_PUBLIC_CONTACT_URL || "",
-  kDabraUrl: env.VITE_KDABRA_URL || "/workspace",
+  kDabraUrl: env.VITE_KDABRA_URL || "/intelligence",
   instagram: env.VITE_INSTAGRAM_URL || "",
   youtube: env.VITE_YOUTUBE_URL || "",
   facebook: env.VITE_FACEBOOK_URL || "",
@@ -25,7 +25,7 @@ export function publicSiteUrl() {
   );
 }
 export function publicContactUrl() {
-  return settings.contactUrl || `${publicSiteUrl()}/contact`;
+  return settings.contactUrl || `${publicSiteUrl()}/connect`;
 }
 export function safeExternalUrl(value: string) {
   try {

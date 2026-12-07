@@ -12,7 +12,7 @@ Every frontend environment variable used in the source is documented in `.env.ex
 
 Vite reported a non-blocking bundle-size warning: the initial bundled JavaScript is about 515 KB before compression, about 151 KB gzip. A future route-splitting pass can reduce initial loading for recipient pages; this warning is not a failed build.
 
-No browser automation, visual screenshot inspection, real handset QR/vCard testing, external host deployment, or production service integration was performed. Verify those on the selected host and actual mobile devices before launch. In particular, confirm the native Canva PNG export against Bryan’s final design: the supplied PPTX was rasterized without redesign and re-exported with its original GFS Didot and Lato fonts installed.
+The initial build was checked without browser automation. For the subsequent architecture correction, the owner explicitly requested the actual standalone mobile card; rendered mobile screenshots and interaction checks were then performed as documented below. Real handset QR/vCard/installation testing, external host deployment, and production service integration remain unperformed. In particular, confirm the native Canva PNG export against Bryan’s final design: the supplied PPTX was rasterized without redesign and re-exported with its original GFS Didot and Lato fonts installed.
 
 Production inputs still required are the final public site/contact URLs, verified social links, approved KDABRA workspace URL, existing API gateway and real auth adapter, approved privacy/consent copy, and Claude’s existing-service connections. Until then, SMS, durable storage, OCR, account permissions, follow-up scheduling, and KDABRA analysis remain unavailable, as indicated by the interface.
 
@@ -21,3 +21,15 @@ The read-only requirements trace found three integration edge cases, now correct
 ## Final artwork rendering
 
 The final card rasters were re-exported after installing the exact GFS Didot and Lato font families referenced by the supplied PowerPoint. They preserve its original layout and graphics, with no new photograph or branding redesign. Runtime font installation is not required because these are static PNG assets. A native Canva PNG export remains the authoritative reference for a final pixel-level comparison.
+
+## Standalone card review checkpoint
+
+`/card` now uses a dedicated component outside the public website layout, with live accessible controls over the unchanged Canva background and original supplied photograph. Its fonts are self-hosted GFS Didot and Lato with license files. The display-only portrait crop is `(0, 740, 944, 1733)` from the untouched original image, removing black borders and empty headroom without retouching or generation. The original source remains byte-identical.
+
+Typecheck, all 31 unit tests, and the production build passed again. The build now emits 19 application routes plus the 404 page, adding `/connect` and `/intelligence` aliases. Independent static requests verified successful HTML, noindex card metadata, exactly one card manifest link, manifest/worker/font MIME types, synchronized route manifest, injected build bundle precache URLs, and a genuine unknown-route 404.
+
+The user-requested Chromium mobile capture passed at **390×844** and **320×568**. Both have zero horizontal/vertical document overflow, exactly eight icon shortcuts, no visible shortcut captions, no navigation/header/footer, and one entry field on the default card screen. Verified full-screen black/white QR, editable extracted name/phone confirmation, scan/import chooser, photo-bearing vCard download, `/` website and `/intelligence` shortcuts, and no owner-tool links on `/connect`. No page runtime errors occurred. Screenshots are actual application renders, not generated mockups. Structured measurements are in `mobile-card-checks.json`; `scripts/verify-mobile-card.py` is an optional local development check, not a production dependency.
+
+First successful online installation precached emitted JS/CSS, public card media/fonts and the static shell. A simulated offline launch of `/card/?review=offline` remained styled and interactive, including the QR overlay. Cache inspection found no API, recipient, or intelligence responses. A read-only source review identified missing first-install bundles and noncanonical offline navigation in the initial worker; both were corrected and rechecked.
+
+These checks do **not** prove handset installation, native Web Share support, camera permissions, real camera QR scanning, production OCR/SMS/storage/auth, external hosting, or private KDABRA access. The displayed QR uses a development-origin fallback until final public URLs are configured; do not distribute it as a production contact card. Website one-page conversion and the four architectural typography directions remain staged after the owner's card review.

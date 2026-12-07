@@ -40,7 +40,7 @@ All eight variables below are public and compiled into the output. Set them **be
 | Variable | Production setting |
 | --- | --- |
 | `VITE_PUBLIC_SITE_URL` | Approved absolute public origin, e.g. the owner’s final HTTPS domain, without trailing slash |
-| `VITE_PUBLIC_CONTACT_URL` | Approved absolute public `/contact` URL for the QR, share links, and future introductory SMS |
+| `VITE_PUBLIC_CONTACT_URL` | Approved absolute public `/connect` URL for the QR, share links, and future introductory SMS |
 | `VITE_KDABRA_URL` | Approved existing KDABRA destination; blank keeps the local preview destination |
 | `VITE_INSTAGRAM_URL` | Verified Sam Instagram profile URL; blank disables it |
 | `VITE_YOUTUBE_URL` | Verified Sam YouTube channel URL; blank disables it |
@@ -115,7 +115,7 @@ Use the deployed origin in place of `https://YOUR_APPROVED_DOMAIN`:
 ```bash
 curl -I https://YOUR_APPROVED_DOMAIN/
 curl -I https://YOUR_APPROVED_DOMAIN/card
-curl -I https://YOUR_APPROVED_DOMAIN/contact
+curl -I https://YOUR_APPROVED_DOMAIN/connect
 curl -I https://YOUR_APPROVED_DOMAIN/landing/short-term-rentals
 curl -I https://YOUR_APPROVED_DOMAIN/workspace/contacts
 curl -I https://YOUR_APPROVED_DOMAIN/media/card-porcelain.png
@@ -124,7 +124,7 @@ curl -I https://YOUR_APPROVED_DOMAIN/not-a-real-route
 
 Known routes and assets should return success; the last request must return **404**, not a successful homepage fallback. Also verify `/buy`, `/sell`, `/invest`, `/resources`, `/short-term-rentals`, `/about`, the remaining landing routes, `/workspace`, `/workspace/walkthrough`, and `/workspace/follow-ups` by direct navigation and refresh.
 
-On real mobile devices, check QR scanning to the final public recipient URL, expandable QR readability, vCard download/share with photo and contact details, local vCard import/edit review, call/text links, hero/video loading, both card rasters, keyboard/accessibility behavior, and missing social links remaining disabled. Test in a private session with no existing local data. Confirm that the workspace remains visibly a demo and that no UI claims successful SMS or server persistence while disconnected.
+On real mobile devices, check QR scanning to the final public recipient URL, expandable QR readability, vCard download/share with photo and contact details, local vCard import/edit review, call/text links, hero/video loading, the standalone `/card` interface, keyboard/accessibility behavior, and missing social links remaining disabled. Test in a private session with no existing local data. Confirm that the workspace remains visibly a demo and that no UI claims successful SMS or server persistence while disconnected.
 
 Before enabling API mode, Claude must separately verify auth, authorization, server consent checks, public rate limits, failure handling, and genuine delivery callbacks. Static route smoke tests do not validate those services.
 
@@ -148,3 +148,13 @@ Official hosting references were consulted for these instructions:
 - [Railway: Dockerfiles](https://docs.railway.com/guides/dockerfiles)
 
 Provider interfaces and available runtime versions can change. Use the committed build configuration, confirm the pinned tools in logs, and verify the deployed behavior before launch.
+
+## Standalone `/card` home-screen installation
+
+This remains independently deployable to Railway, Render, or Vercel with the instructions above. No Manus runtime API is required. Deploy on HTTPS with root-relative assets preserved. `pnpm build` writes the application-owned `card.webmanifest`, PNG icons, and a build-identified `card-sw.js` that precaches the emitted entry JS/CSS plus the public card shell/media/fonts. The Node server serves the manifest with `application/manifest+json`, fonts with their font MIME types, and worker/manifest with `no-cache`.
+
+Open the production `/card` URL directly on the handset. On iPhone Safari, use Share → Add to Home Screen; on a supporting Android browser, use Install app or Add to Home screen. Launching the installed shortcut should open `/card`, not `/`. The narrow scope intentionally excludes `/connect`, `/`, and `/intelligence`. An installed shell is not authenticated access. Final handset installation and external-host behavior still require testing.
+
+After one successful online installation, the public static card and photo-bearing vCard can work offline. `/card/` and query-string variations fall back to the canonical cached card shell. Offline mode does not deliver SMS, save contacts to a server, run OCR, open remote websites/social accounts, or access KDABRA. Only the public card shell/assets are cached; API/authorization-bearing requests and private/no-store responses are excluded. Future Claude integration must preserve that boundary.
+
+If this workspace or builder account is suspended, an independently hosted `/card` and its home-screen installation continue while the external host/domain remain active. Manus Preview/editing stop; no existing RoyalSTR, Supabase, KDABRA or Twilio service is hosted inside this frontend.

@@ -11,10 +11,10 @@ During Manus development, the existing managed `origin` is retained for checkpoi
 ## Experience map
 
 - Public real estate: `/`, `/buy`, `/sell`, `/invest`, `/resources`, `/short-term-rentals`, `/about`.
-- Recipient contact page: `/contact`, accessible without login or installation. Saving Sam’s contact is primary; exchange, call, text, website, and approved social destinations are secondary.
-- Digital business card: `/card`, with the original supplied Canva raster, interactive hotspots, expandable QR, contact sharing/export, local import/edit review, and disconnected extraction/exchange states.
+- Recipient contact page: `/connect` (legacy `/contact` remains an alias), accessible without login or installation. Saving Sam’s contact is primary; exchange, call, text, website, and approved social destinations are secondary.
+- Standalone digital business card: `/card`, with unchanged Canva background, original Sam photo, original card fonts, live accessible controls, fullscreen QR to `/connect`, one expandable entry field, and exactly eight unlabeled monochrome shortcuts. `MobileCard` bypasses the website layout.
 - Lead-funnel pages: `/landing/buy`, `/landing/sell`, `/landing/invest`, `/landing/short-term-rentals`.
-- Preview workspace: `/workspace`, `/workspace/walkthrough`, `/workspace/contacts`, `/workspace/follow-ups`.
+- Future private KDABRA Lite entry: `/intelligence`, currently an alias of the visibly disconnected example workspace. Legacy preview routes: `/workspace`, `/workspace/walkthrough`, `/workspace/contacts`, `/workspace/follow-ups`.
 
 Every route is prerendered. Hosts must support direct loads without rewriting all unknown URLs to a successful homepage; unknown routes should return HTTP 404.
 
@@ -139,3 +139,13 @@ See [docs/ASSET_PROVENANCE.md](docs/ASSET_PROVENANCE.md) for sources and fidelit
 ## Final artwork rendering
 
 The final card rasters were re-exported after installing the exact GFS Didot and Lato font families referenced by the supplied PowerPoint. They preserve its original layout and graphics, with no new photograph or branding redesign. Runtime font installation is not required because these are static PNG assets. A native Canva PNG export remains the authoritative reference for a final pixel-level comparison.
+
+## Card architecture correction and review boundary
+
+The owner rejected combining the mobile card and public website. `src/pages/MobileCard.tsx` and its scoped stylesheet now implement a single-screen owner interface with no website header/footer, services, marketing, lead alerts, or dashboards. The public website is retained unchanged at `/` for this review stage. The recipient page has no link to the owner's card or workspace tools. The globe opens `/`; KDABRA opens the configured existing URL or `/intelligence`. No production auth is implied by the alias or installability.
+
+`public/card.webmanifest` owns installation, starting at `/card`, with `/card` scope. The service worker is registered only in the production card build and precaches the public static shell, actual emitted JS/CSS, original card media, vCard photo, local fonts and icons. The prerender script injects bundle URLs and a build-specific cache identifier. Card navigation variants fall back to the canonical static shell offline. Cache writes are awaited; old card caches are removed. Authorization-bearing requests, private/no-store responses, APIs, `/connect`, and private workspace responses are not cached. Keep the shell public and static; do not embed authenticated records in prerendered HTML or add private endpoints to the cache. Contacts and drafts remain in memory only.
+
+Native Web Share may decline vCard files on some handsets; the implemented fallback downloads the photo-bearing vCard. Camera permissions/OCR still require existing production integration and real-device verification. Missing social accounts keep their card icon and explain that no destination is linked; do not invent accounts.
+
+The requested next stage is a one-page public website with a contemporary architectural identity. Explore Inter Tight/Helvetica Neue, Manrope Light, Space Grotesk and Sora as four distinct typography directions, keeping Midnight Steel, with no italic second headline or generic luxury slogans. This does not change the Canva card typography. The owner must see/review the actual standalone mobile card before substantial work continues on the website or other experiences.

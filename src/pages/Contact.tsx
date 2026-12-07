@@ -294,10 +294,6 @@ export function Contact({ card = false }: { card?: boolean }) {
       </main>
       <div className="contact-bottom">
         <span>© {new Date().getFullYear()} Sam Wolves</span>
-        <a href={card ? "/contact" : "/card"}>
-          {card ? "Public contact page" : "View digital business card"}{" "}
-          <ArrowUpRight size={13} />
-        </a>
       </div>
       {tool === "qr" && <QrDialog onClose={() => setTool(null)} />}
       {tool === "exchange" && (

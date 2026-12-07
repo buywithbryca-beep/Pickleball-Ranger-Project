@@ -1,0 +1,28 @@
+[
+  {
+    "viewport": "390x844",
+    "dimensions": {
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390,
+      "scrollHeight": 844
+    },
+    "icons": 8,
+    "websiteChrome": false,
+    "screenshot": "/home/ubuntu/Sam-Wolves-Mobile-Card-390x844.png",
+    "errors": []
+  },
+  {
+    "viewport": "320x568",
+    "dimensions": {
+      "width": 320,
+      "height": 568,
+      "scrollWidth": 320,
+      "scrollHeight": 568
+    },
+    "icons": 8,
+    "websiteChrome": false,
+    "screenshot": "/home/ubuntu/Sam-Wolves-Mobile-Card-320x568.png",
+    "errors": []
+  }
+]
