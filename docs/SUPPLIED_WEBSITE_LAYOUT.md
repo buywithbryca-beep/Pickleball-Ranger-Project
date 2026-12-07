@@ -1,5 +1,7 @@
 # Supplied website layout — December 7 correction
 
+**Historical:** superseded by the owner-supplied hero and script pairing. See [CURRENT_WEBSITE.md](CURRENT_WEBSITE.md); do not restore this earlier portrait treatment.
+
 The user's latest screenshot supersedes the experimental website typography layouts. Follow its composition rather than asking the owner to choose a numbered font direction again.
 
 The public `/` screen has a horizontal SW/Sam Wolves brand and navigation, a light Calgary hero with Sam's real supplied portrait large on the left and headline/actions on the right, a four-column icon/service strip, and a heading plus three property-type images in a featured-property row. Match the screenshot's proportional spacing and restrained serif headline/wordmark using the already self-hosted original GFS Didot and a readable sans-serif UI. Keep Midnight Steel and Porcelain, no italic headline or decorative arrow links. The earlier generic-slogan constraint remains; hero copy is factual and service-oriented rather than copied marketing claims.

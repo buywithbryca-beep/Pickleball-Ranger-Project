@@ -94,8 +94,8 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for Vercel, Render, Railway, and suspension b
 
 The frontend passes typechecking, mocked unit tests, and static builds. All 20 application routes return content-bearing HTML through the independent static server, and unknown routes return 404. See docs/VERIFICATION.md for remaining real-device and deployment checks. Source is synced to the owner-selected GitHub repository above. No production backend or external host deployment is included.
 
-## Supplied website layout
+## Current website direction
 
-The user's latest attached layout supersedes the earlier font exploration. The current homepage uses Sam's real portrait on the left, headline/buttons on the right, four icon/service columns and three property-search photos, followed by the retained Calgary notes. Previous homepage sections 02 (Sam feature), 04 (rentals strip), and 05 (large contact band) are removed. Consultation actions remain in the header/hero; no replacement contact band is added.
+The latest homepage uses the owner's complete supplied hero video unchanged, with no extra portrait/heading layered over it. Real desktop controls align to the artwork; readable mobile navigation/actions sit below the intact frame. Explore Properties uses dark Midnight Steel. Around Calgary reads “Get to know the city with me”, using spaced Manrope capitals with handwritten Allison script. The section 02/04/05 removals and standalone card remain unchanged.
 
-The normal homepage and old `/design/typography` bookmark have no comparison toolbar or internal development notes. The original self-hosted Didot/Lato families follow the supplied reference; earlier experimental font files remain portable source assets, not an outstanding design choice. Property images represent search categories rather than live listings; no prices, addresses or availability are fabricated. See [current layout decisions](docs/SUPPLIED_WEBSITE_LAYOUT.md), [review guide](docs/WEBSITE_REVIEW_GUIDE.md) and [property image sources](docs/PROPERTY_IMAGE_SOURCES.md).
+See [current website decisions](docs/CURRENT_WEBSITE.md), [new hero provenance](docs/NEW_HERO_MEDIA.md), and [font sources/licenses](docs/FONT_SOURCES.md). Older portrait/comparison documents are historical, not instructions to restore those attempts. No new service or environment variable.

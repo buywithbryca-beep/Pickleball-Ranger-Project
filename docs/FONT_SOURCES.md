@@ -10,3 +10,9 @@ All four regular, upright variable-font binaries below were downloaded from the 
 | Sora | `public/fonts/sora-variable.ttf` | `100 800` | [font file](https://raw.githubusercontent.com/google/fonts/main/ofl/sora/Sora%5Bwght%5D.ttf) · [Google Fonts directory](https://github.com/google/fonts/tree/main/ofl/sora) · [metadata](https://raw.githubusercontent.com/google/fonts/main/ofl/sora/METADATA.pb) | [`docs/fonts/OFL-sora.txt`](fonts/OFL-sora.txt) · [official OFL.txt](https://raw.githubusercontent.com/google/fonts/main/ofl/sora/OFL.txt) |
 
 Use the corresponding range in CSS as the `font-weight` descriptor for each `@font-face`. No italic binaries are included. Existing `gfs-didot.otf` and `lato-regular.ttf` card assets were left untouched.
+
+## Current reference-inspired sans/script pairing
+
+The latest owner reference explicitly requests a handwritten script with widely tracked capitals, superseding the earlier upright-only exploration. The website pairs the existing local **Manrope** family (200–800; upright sans-serif) with **Allison Regular** (400; an actual handwriting script, not a fake italic). The exact commercial font in the supplied artwork was not identified; this is a self-hosted, open-licensed visual interpretation, not a claim of an exact font match. Brand/card Didot/Lato assets are unchanged.
+
+Allison source: [official repository](https://github.com/googlefonts/allison), [Google Fonts binary](https://raw.githubusercontent.com/google/fonts/main/ofl/allison/Allison-Regular.ttf), and [official OFL](https://raw.githubusercontent.com/google/fonts/main/ofl/allison/OFL.txt). Bundled file: `public/fonts/allison-regular.ttf`. Unmodified SIL Open Font License 1.1 included at `docs/fonts/Allison-OFL.txt`. Copyright 2020 The Allison Project Authors. No fonts are loaded from an external server at runtime.

@@ -67,3 +67,13 @@ Actual rendered desktop (1440×1000), mobile (390×844), and narrow mobile (320�
 ## Original-photo panel — supersedes the rejected cutout
 
 The owner rejected the preceding cutout. The current page uses the original `sam-card-portrait.webp` in a separate opaque panel; the extraction PNG and preparation script are removed. At actual 1440×1000, 390×844 and 320×700 renders, the image loaded with opacity 1, normal blend mode, and no image/container masks. Desktop photo/copy panels do not overlap; mobile places the intact photo below copy without overlap. No horizontal document overflow. Actual desktop and mobile results were visually inspected. Typecheck, all 38 tests and production build passed. Original/card image and component files remain unchanged. These are technical checks, not a claim of owner visual approval.
+
+## Supplied hero, Midnight Steel property row and script pairing
+
+The new supplied video and reference PNG were preserved byte-for-byte. The attached PNG was not reopened; the displayed reference guided the type pairing. The video was checked separately for existing designed content, then used intact without a duplicate portrait, header or visible headline. Full decode and source hash equality passed.
+
+Typecheck, all **39 tests** and production build passed. Actual page checks at 1440×1000, 390×844 and 320×700 confirmed full 16:9 uncropped hero, local loaded script font, Midnight Steel property background, exact combined Calgary heading, four services, three property cards, removed sections absent, no document horizontal overflow, and no runtime errors. Consultation/property dialogs and mobile navigation work. Actual desktop page and mobile property section were visually inspected; the attachment itself was not reopened. Full-page mobile screenshots can show lazy images before they enter the viewport; the live images load on scroll.
+
+Actual non-reduced playback verified the supplied video is muted, not looping, reaches playable readyState 4, and supports pause/play/end/replay. A read-only source review identified a hidden focus-restoration target when opening a consultation from the mobile menu. The trigger now focuses the visible menu summary before closing; a focused browser check confirmed correct restoration on dialog close.
+
+The root's earlier portrait CSS and extraction/panel treatments are no longer used. Original source/card media and card/recipient/intelligence components remain unchanged. All new fonts/media are local static files with provenance/license documentation. No production service integration, provider or hosting publication is claimed.

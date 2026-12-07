@@ -21,7 +21,22 @@ with sync_playwright() as p:
         page.on('pageerror', lambda e: errors.append(str(e)))
         page.goto(args.base_url.rstrip('/') + '/')
         page.evaluate('document.fonts.ready')
-        page.wait_for_timeout(300)
+        page.wait_for_load_state('networkidle')
+        assert page.locator('.reference-portrait, .reference-header').count() == 0
+        assert page.locator('.supplied-hero-video source').get_attribute('src') == '/media/sam-wolves-hero.mp4'
+        assert page.locator('.reference-listings').evaluate('el=>getComputedStyle(el).backgroundColor') == 'rgb(32, 52, 65)'
+        assert ' '.join(page.locator('#notes-heading').inner_text().split()).lower() == 'get to know the city with me'
+        assert page.locator('#notes-heading .reference-heading-script').evaluate('el=>getComputedStyle(el).fontFamily').startswith('"Reference Script"')
+        assert page.evaluate("document.fonts.status") == "loaded"
+        frame = page.locator('.supplied-hero-frame').bounding_box()
+        assert abs(frame['width']/frame['height']-16/9) < .01
+        if width > 900:
+            assert page.get_by_role('link', name='View Listings', exact=True).is_visible()
+        else:
+            assert page.get_by_role('link', name='Explore Properties', exact=True).is_visible()
+            page.locator('.hero-mobile-menu summary').click()
+            assert page.get_by_role('navigation', name='Mobile navigation').get_by_role('link', name='About', exact=True).is_visible()
+            page.locator('.hero-mobile-menu summary').click()
         assert page.locator('.reference-service').count() == 4
         assert page.locator('.reference-property').count() == 3
         assert page.locator('#sam, #rentals, #contact, .connect-banner, .meet-section, .rental-strip').count() == 0
@@ -29,6 +44,9 @@ with sync_playwright() as p:
         assert page.locator('.typography-options').count() == 0
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.screenshot(path=str(args.output_dir / f'Sam-Wolves-Website-{width}.png'), full_page=True)
+        page.locator('#listings').screenshot(path=str(args.output_dir / f'Sam-Wolves-Properties-{width}.png'))
+        if width == 390:
+            page.screenshot(path=str(args.output_dir / 'Sam-Wolves-Mobile-Top.png'))
         page.get_by_role('button', name='Book a Consultation', exact=True).first.click()
         page.get_by_role('dialog').wait_for()
         assert page.get_by_role('dialog').get_by_role('link', name='+1 (587) 889-5723').count() == 1

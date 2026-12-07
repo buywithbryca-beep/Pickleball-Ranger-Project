@@ -1,19 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import {
   Play,
-  Pause,
   House,
   Tag,
   ChartNoAxesCombined,
   UsersRound,
-  CalendarDays,
-  Menu,
-  X,
 } from "lucide-react";
 import { settings, safeExternalUrl, profile } from "../config";
 import { Dialog } from "../components/Dialog";
 import { WebsiteEnquiry } from "../components/WebsiteEnquiry";
-import { Brand, SocialLinks } from "../components/Layout";
+import { SocialLinks } from "../components/Layout";
+import { SuppliedHero } from "../components/SuppliedHero";
 import type { LeadPayload } from "../lib/contracts";
 
 export const stories = [
@@ -150,61 +147,6 @@ type Enquiry = {
   message?: string;
 };
 
-function ReferenceHeader() {
-  const [open, setOpen] = useState(false);
-  const [consultation, setConsultation] = useState(false);
-  return (
-    <header className="reference-header">
-      <div className="reference-header-inner">
-        <Brand />
-        <nav className={open ? "open" : ""} aria-label="Main navigation">
-          {[
-            ["Home", "#top"],
-            ["Listings", "#listings"],
-            ["Buying", "#buy"],
-            ["Selling", "#sell"],
-            ["About", "/about"],
-          ].map(([label, href]) => (
-            <a
-              key={label}
-              href={href}
-              onClick={() => setOpen(false)}
-              className={label === "Home" ? "active" : ""}
-            >
-              {label}
-            </a>
-          ))}
-          <button
-            onClick={() => {
-              setOpen(false);
-              setConsultation(true);
-            }}
-          >
-            Contact
-          </button>
-        </nav>
-        <button
-          className="reference-book"
-          onClick={() => setConsultation(true)}
-        >
-          Book a Consultation
-        </button>
-        <button
-          className="reference-menu"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-      </div>
-      {consultation && (
-        <WebsiteEnquiry onClose={() => setConsultation(false)} />
-      )}
-    </header>
-  );
-}
-
 export function ReferenceWebsite() {
   return (
     <div className="reference-website">
@@ -212,7 +154,6 @@ export function ReferenceWebsite() {
         Skip to content
       </a>
       <div className="reference-masthead" id="top">
-        <ReferenceHeader />
         <main id="main">
           <Home />
         </main>
@@ -229,91 +170,12 @@ export function ReferenceWebsite() {
 }
 
 export function Home() {
-  const video = useRef<HTMLVideoElement>(null);
-  const [paused, setPaused] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
   const [enquiry, setEnquiry] = useState<Enquiry | null>(null);
-  useEffect(() => {
-    const media = video.current;
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => {
-      setReducedMotion(preference.matches);
-      if (!media) return;
-      if (preference.matches) {
-        media.pause();
-        setPaused(true);
-      } else void media.play().catch(() => setPaused(true));
-    };
-    update();
-    preference.addEventListener("change", update);
-    return () => preference.removeEventListener("change", update);
-  }, []);
   const consult = () =>
     setEnquiry({ title: "Arrange a consultation", intent: "general" });
   return (
     <>
-      <section className="reference-hero" aria-labelledby="reference-headline">
-        <div className="reference-city" aria-hidden="true">
-          <video
-            ref={video}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster="/media/hero-poster.jpg"
-            onPause={() => setPaused(true)}
-            onPlay={() => setPaused(false)}
-          >
-            <source src="/media/hero.mp4" type="video/mp4" />
-          </video>
-        </div>
-        <div className="reference-hero-wash" />
-        <div className="reference-portrait">
-          <img
-            src="/media/sam-card-portrait.webp"
-            alt="Sam Wolves, original supplied photograph"
-            fetchPriority="high"
-          />
-        </div>
-        <div className="reference-hero-copy">
-          <span className="reference-eyebrow">CALGARY REAL ESTATE</span>
-          <h1 id="reference-headline">
-            Buy, Sell or Invest
-            <br />
-            with Confidence
-          </h1>
-          <p>
-            Local perspective, clear guidance, and a
-            <br className="reference-desktop-break" /> client-first approach to
-            real estate in Calgary.
-          </p>
-          <div className="reference-hero-actions">
-            <a className="reference-button filled" href="#listings">
-              Explore Homes
-            </a>
-            <button className="reference-button outlined" onClick={consult}>
-              <CalendarDays size={22} strokeWidth={1.5} />
-              Book a Consultation
-            </button>
-          </div>
-        </div>
-        {!reducedMotion && (
-          <button
-            className="reference-video-toggle"
-            aria-label={
-              paused ? "Play background video" : "Pause background video"
-            }
-            onClick={() => {
-              if (paused)
-                void video.current?.play().catch(() => setPaused(true));
-              else video.current?.pause();
-            }}
-          >
-            {paused ? <Play size={13} /> : <Pause size={13} />}
-          </button>
-        )}
-      </section>
+      <SuppliedHero onConsult={consult} />
       <section
         className="reference-services"
         id="services"
@@ -347,9 +209,8 @@ export function Home() {
       >
         <div className="reference-listings-heading">
           <h2 id="listings-heading">
-            Explore
-            <br />
-            Properties
+            <span className="reference-heading-caps">Explore</span>{" "}
+            <span className="reference-heading-script">Properties</span>
           </h2>
           <p>
             Request a selection
@@ -391,7 +252,12 @@ export function Home() {
         <div className="reference-notes-heading">
           <div>
             <span className="reference-eyebrow">AROUND CALGARY</span>
-            <h2 id="notes-heading">Get to know the city.</h2>
+            <h2 id="notes-heading">
+              <span className="reference-heading-caps">
+                Get to know the city
+              </span>{" "}
+              <span className="reference-heading-script">with me</span>
+            </h2>
           </div>
           <a href="/resources">Explore Calgary notes</a>
         </div>

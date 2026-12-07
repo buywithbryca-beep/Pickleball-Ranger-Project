@@ -1,5 +1,7 @@
 # Current website review
 
+**Historical:** superseded by the owner-supplied hero and script pairing. See [CURRENT_WEBSITE.md](CURRENT_WEBSITE.md); do not restore this earlier portrait treatment.
+
 Open the normal public homepage `/` in Preview. The user's latest attached layout supersedes the earlier four-font exploration; there is no typography choice or developer-review toolbar to select. Existing `/design/typography` bookmarks resolve to the current supplied-layout website, with no comparison UI. That legacy route remains noindex and outside public navigation.
 
 The page follows the attached structure: horizontal SW/Sam Wolves header, Sam's original portrait large on the left of a light Calgary hero, headline and two actions on the right, four equal icon/service columns, and a three-image property-search row. Midnight Steel, Porcelain and the original local GFS Didot/Lato fonts follow the reference. No decorative link arrows or italic split-headlines.

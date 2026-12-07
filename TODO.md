@@ -33,7 +33,7 @@
 - [x] Save all source/fonts/licenses/documentation to the user-selected GitHub repository and update the portable source archive. No hosting publication requested.
 - [x] Typography exploration superseded by the user's attached-layout instruction. Follow the supplied visual layout rather than requesting another typography choice. The historical comparison route is not part of the public homepage.
 
-## Supplied website layout — current correction
+## Supplied website layout — prior correction
 
 - [x] Follow the attached layout: horizontal SW/Sam Wolves header, original Sam portrait large on the left, Calgary background, headline and two actions on the right, four equal icon/service columns, then a three-image featured-property row. Keep Midnight Steel/Porcelain; no decorative link arrows or italic split-headlines. Do not use the illustrative man in the reference.
 - [x] Remove homepage section 02 (Sam/about feature), 04 (short-term rentals strip), and 05 (large contact band). Do not replace them with equivalent long sections. Retain existing section 03 Calgary notes below the reference composition because the user did not request removing it; remove distracting numeric labels.
@@ -46,7 +46,14 @@
 - [x] Replace the muddy grey rectangular portrait fade with a clean transparent cutout from Sam's original supplied pixels. Do not regenerate, retouch or replace Sam; preserve original/card assets and remove the body-erasing CSS masks.
 - [x] Keep the approved page structure and removed sections unchanged; check the corrected actual hero at desktop/mobile sizes, then save source to both repositories and refresh the portable archive. No provider, backend, environment variables or hosting publication.
 
-## Original portrait panel — latest correction
+## Original portrait panel — superseded by supplied hero
 
 - [x] Remove the rejected extracted cutout rather than refining or disguising it. Show the original photograph as a distinct left-hand panel with no masks, fading, recolouring, extraction or skyline visible through Sam. On mobile, show an intact photo panel below the copy. Preserve the rest of the layout, section removals and standalone card.
 - [x] Check the actual panel rendering and save the portable source to both authorized repositories without publishing or adding any services.
+
+## Supplied hero and script pairing — current request
+
+- [x] Use the newly supplied Sam_Wolves_Hero.mp4 as the website hero, without adding another cutout/photo panel or changing the supplied footage. Preserve original video and reference artwork in portable source; keep an appropriate static poster and reduced-motion/playback controls.
+- [x] Use the darker Midnight Steel background for Explore Properties, with readable light type and unchanged honest property-search interactions.
+- [x] Change the Around Calgary section heading to “Get to know the city with me” and use the reference's spaced uppercase sans-serif plus handwritten-script pairing. This newer explicit script request supersedes the earlier no-script exploration constraint. Keep an urban Calgary presentation, not prairie imagery.
+- [x] Keep the existing section removals and all card/recipient/intelligence experiences intact. No new backend, provider, API, environment variable or hosting publication. Sync complete source/assets/licenses to the approved GitHub and refresh the portable archive.

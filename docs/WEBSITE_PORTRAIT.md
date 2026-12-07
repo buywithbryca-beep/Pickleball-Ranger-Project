@@ -1,5 +1,7 @@
 # Website portrait — original photographic panel
 
+**Historical:** superseded by the owner-supplied hero and script pairing. See [CURRENT_WEBSITE.md](CURRENT_WEBSITE.md); do not restore this earlier portrait treatment.
+
 The owner rejected both the soft skyline fade and the subsequent extracted silhouette. The current homepage therefore does not attempt to composite Sam into the skyline.
 
 Desktop uses the existing original-photo crop `public/media/sam-card-portrait.webp` as a separate, opaque left-hand photo panel. The photograph retains its grey studio background and has a deliberate straight edge; the Calgary background stays visually separate behind the headline and actions. There is no alpha mask, transparency, blend mode, generative processing, recolouring, facial retouching or extraction. Mobile places the complete existing photograph in its own full-aspect-ratio panel below the copy, without overlap.

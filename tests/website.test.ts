@@ -13,7 +13,7 @@ const headingMarkup = (html: string) =>
     .map((match) => match[0])
     .join("");
 
-test("homepage follows supplied portrait-left hero, four services, property row and retained Calgary notes", () => {
+test("homepage uses the complete supplied hero, four services, property row and retained Calgary notes", () => {
   const html = renderRoute("/");
   for (const id of [
     "top",
@@ -29,12 +29,13 @@ test("homepage follows supplied portrait-left hero, four services, property row 
   assert.equal((html.match(/class="reference-service"/g) || []).length, 4);
   assert.equal((html.match(/class="reference-property"/g) || []).length, 3);
   assert.equal((html.match(/<h1/g) || []).length, 1);
-  assert.ok(html.includes("reference-portrait"));
-  assert.ok(html.includes("/media/sam-card-portrait.webp"));
-  assert.ok(!html.includes("/media/sam-website-cutout.png"));
-  assert.ok(html.includes("/media/hero.mp4"));
-  assert.ok(html.includes("/media/hero-poster.jpg"));
-  assert.ok(html.includes("Explore<br/>Properties"));
+  assert.ok(html.includes("supplied-hero"));
+  assert.ok(html.includes("/media/sam-wolves-hero.mp4"));
+  assert.ok(html.includes("/media/sam-wolves-hero-poster.jpg"));
+  assert.ok(!html.includes("reference-portrait"));
+  assert.ok(!html.includes("/media/sam-card-portrait.webp"));
+  assert.ok(html.includes('class="reference-heading-caps">Explore'));
+  assert.ok(html.includes('class="reference-heading-script">Properties'));
   assert.ok(html.includes("Buy, Sell or Invest"));
 });
 
@@ -126,10 +127,35 @@ test("card, recipient and intelligence remain isolated and private tools are abs
   assert.ok(card.includes("+1 (587) 889-5723"));
 });
 
-test("website portrait uses the original photo in a separate opaque panel with no masks or cutout", () => {
+test("supplied hero is uncropped with semantic desktop hotspots and readable mobile controls", () => {
+  const html = renderRoute("/");
   const css = readFileSync("src/reference-website.css", "utf8");
-  assert.ok(existsSync("public/media/sam-card-portrait.webp"));
-  assert.ok(!existsSync("public/media/sam-website-cutout.png"));
-  assert.ok(!css.includes("mask-image"));
+  assert.ok(html.includes('aria-label="View Listings"'));
+  assert.ok(html.includes('aria-label="Main navigation"'));
+  assert.ok(html.includes('aria-label="Mobile navigation"'));
+  assert.ok(html.includes("supplied-hero-mobile-actions"));
+  assert.ok(!html.includes("reference-header"));
+  assert.ok(!html.includes("sam-website-cutout.png"));
+  assert.ok(css.includes("aspect-ratio: 16 / 9"));
   assert.ok(css.includes("object-fit: contain"));
+  assert.ok(css.includes("prefers-reduced-motion"));
+});
+
+test("dark property search and Around Calgary use the requested reference-inspired script pairing", () => {
+  const html = renderRoute("/");
+  assert.ok(html.includes("Get to know the city"));
+  assert.ok(html.includes('class="reference-heading-script">with me'));
+  const css = readFileSync("src/reference-website.css", "utf8");
+  assert.match(css, /\.reference-listings \{[^}]*background: #203441;/s);
+  assert.ok(css.includes('font-family: "Reference Script"'));
+  assert.ok(css.includes('font-family: "Reference Manrope"'));
+  assert.ok(!css.includes("fonts.googleapis.com"));
+  for (const asset of [
+    "public/fonts/allison-regular.ttf",
+    "public/fonts/manrope-variable.ttf",
+    "docs/fonts/Allison-OFL.txt",
+    "public/media/sam-wolves-hero.mp4",
+    "public/media/sam-wolves-hero-poster.jpg",
+  ])
+    assert.ok(existsSync(asset), asset);
 });

@@ -168,3 +168,7 @@ All four website typefaces are self-hosted under `/fonts/`, with their licenses 
 ## Supplied-layout correction
 
 The latest `/` follows the owner's attached composition, not the earlier typography review. `/design/typography` is now a legacy noindex alias to that layout, with no controls. Deploy the three added local `/media/property-*.jpg` search-category images along with all existing assets; source/license notes are committed. No environment variables or host settings change. Consultation/property requests reuse the existing disconnected lead adapter; they do not require or provision a booking/inventory provider.
+
+## New supplied hero and script assets
+
+The current website adds bundled `public/media/sam-wolves-hero.mp4` (4,529,294 bytes), its opening-frame JPEG poster, and `public/fonts/allison-regular.ttf` with its OFL license. These are ordinary committed static files; no CDN, provider API, Python dependency, backend or new environment variable. The full video is preserved and plays muted; the application adds real links/buttons, not another portrait. Existing Railway, Render and Vercel instructions remain valid. A separate deployment serves the committed media/font even if this builder workspace is unavailable.
