@@ -1,0 +1,141 @@
+# Technical handoff to Claude
+
+## Scope and current boundary
+
+Sam Wolves is a React 19 + Vite 6 + TypeScript frontend using pnpm 11.25.0. `pnpm build` produces prerendered static HTML and assets in `dist/`; React SSR is executed at build time through `tsx`, not as a production request server. `scripts/serve.mjs` is a static-file server that honors `PORT`. It is not an API implementation.
+
+**No production endpoint, authentication service, database, storage bucket, SMS service, or new CRM is deployed by this project.** Connect the existing RoyalSTR Supabase auth/database/storage, KDABRA Intelligence, and Twilio infrastructure. Do not create a competing backend or treat preview UI as a replacement for KDABRA. The independent source destination is the owner-selected [buywithbryca-beep/Pickleball-Ranger-Project](https://github.com/buywithbryca-beep/Pickleball-Ranger-Project); its pre-existing repository name does not change the Sam Wolves application identity. No modifications to RoyalSTR or TENouttaTEN repositories are included.
+
+During Manus development, the existing managed `origin` is retained for checkpoints and the owner-selected repository uses an additional `github` remote. Do not overwrite the managed origin merely to change the deployment destination. Full source belongs at the owner-selected repository root; confirm the actual synchronization result separately.
+
+## Experience map
+
+- Public real estate: `/`, `/buy`, `/sell`, `/invest`, `/resources`, `/short-term-rentals`, `/about`.
+- Recipient contact page: `/contact`, accessible without login or installation. Saving Sam’s contact is primary; exchange, call, text, website, and approved social destinations are secondary.
+- Digital business card: `/card`, with the original supplied Canva raster, interactive hotspots, expandable QR, contact sharing/export, local import/edit review, and disconnected extraction/exchange states.
+- Lead-funnel pages: `/landing/buy`, `/landing/sell`, `/landing/invest`, `/landing/short-term-rentals`.
+- Preview workspace: `/workspace`, `/workspace/walkthrough`, `/workspace/contacts`, `/workspace/follow-ups`.
+
+Every route is prerendered. Hosts must support direct loads without rewriting all unknown URLs to a successful homepage; unknown routes should return HTTP 404.
+
+### The workspace boundary is not authentication
+
+The preview gate controls demo navigation only. It does not establish identity, validate a session, enforce tenant permissions, or protect production data. Preview examples are not real records. Do not put live contact information, credentials, or client walkthroughs into the demo.
+
+Production authorization must be enforced by the connected service on every protected request, with existing Supabase policies and permission rules. A disabled button, browser flag, route gate, or local-storage value is never an authorization control.
+
+## Public configuration and auth injection
+
+`.env.example` documents these build-time public variables:
+
+```text
+VITE_PUBLIC_SITE_URL
+VITE_PUBLIC_CONTACT_URL
+VITE_KDABRA_URL
+VITE_INSTAGRAM_URL
+VITE_YOUTUBE_URL
+VITE_FACEBOOK_URL
+VITE_API_BASE_URL
+VITE_ENABLE_API
+```
+
+`VITE_ENABLE_API=false` is the safe default. Final public URLs and verified social profiles are still needed; blank social variables deliberately disable shortcuts instead of guessing identities. The API base identifies a future existing-service gateway; setting it does not deploy a gateway. All `VITE_` values are visible in the browser output and require rebuilding after changes. Docker builds receive the same values via build arguments.
+
+The auth integration is **provider-injected** through `configureAuth`: Claude supplies a token getter from the existing auth provider. Keep token retrieval behind that adapter rather than embedding credentials or inventing a separate login system. Use a current, valid session token for authenticated API requests; handle expired/revoked sessions without falling back to anonymous access to protected data. Match the implementation’s typed function signature when wiring the provider.
+
+Never put Twilio secrets, Supabase service-role credentials, database passwords, webhook secrets, or private KDABRA credentials in `VITE_` variables, bundled source, local browser storage, or public build arguments. Future secret backend environment values belong exclusively in the existing backend environment; this shell neither needs nor provisions them.
+
+## Proposed runtime services
+
+These paths are an **integration contract proposal**, not deployed endpoints. Resolve each beneath `VITE_API_BASE_URL` and align methods, payloads, response types, and versioning with the existing gateway before enabling API mode.
+
+### Existing frontend contracts
+
+`src/lib/contracts.ts` defines the typed request/response boundary and frontend validators; `src/lib/contact.ts` contains local contact parsing and vCard helpers. These browser checks improve review and error handling, but the server must independently enforce validation and consent.
+
+`ConnectionPayload` carries `contact` (`name`, E.164 `phone`, optional `email`), `requestSms`, `consent`, `source`, optional `attribution`, and an `idempotencyKey` reused for retries. Consent separates `contactStorage` from `sms` and includes `capturedAt`, with optional disclosure and privacy-policy version. Storage consent must be true; requesting SMS also requires explicit SMS consent. `LeadPayload` adds `intent` (`buy`, `sell`, `invest`, `short_term_rental`, or `general`) and an optional message.
+
+`ConnectionResult` separates `storageStatus` (`not_connected`, `queued`, `stored`, `failed`) from `smsStatus` (`not_connected`, `not_requested`, `queued`, `sent`, `delivered`, `failed`). Connected/queued outcomes require a server-issued connection identifier. Never manufacture that identifier in demo mode. Map provider events into these states deliberately; extend the shared contract if additional real states are needed instead of mislabelling an unknown outcome as success.
+
+Other contracts cover session user/permissions, contact records, follow-up and walkthrough drafts/records, extraction candidates with optional confidence/warnings, and cursor-paginated pages. The local vCard importer accepts one vCard 3.0/4.0 for editable review; it does not retain an imported photo or send the contact to a service. Phone parsing defaults to Canada and produces validated E.164 numbers; ambiguous input should remain a manual-review case.
+
+### Endpoint responsibilities
+
+| Proposed endpoint | Intended responsibility | Required server boundary |
+| --- | --- | --- |
+| `/connections` | Public contact exchange; persist only validated, consented submissions and optionally request an introductory SMS | Public abuse/rate limits, consent validation, input validation, deduplication/idempotency, controlled messaging |
+| `/leads` | Public buyer/seller/investor/rental lead submissions with attribution | Public rate limits, server consent validation, safe input handling, truthful persistence acknowledgment |
+| `/card-extraction` | Extract candidate fields from an uploaded or camera-captured business card | Approved access policy, file-type/size validation, secure processing; results remain editable candidates |
+| `/session` | Validate or resolve the existing authenticated session and permissions | Verified token, server-side identity/permission enforcement |
+| `/contacts` | Read/write existing authorized contact records | Authenticated, tenant/user-scoped access; existing Supabase policies |
+| `/followups` | Authorized follow-up records/actions | Authenticated permission checks, durable state, no simulated completion |
+| `/walkthroughs` | Authorized walkthrough records and associated storage references | Authenticated scope, secure storage access, existing permissions |
+| `/connections/:id/status` | Return truthful persistence and messaging state for one exchange | Unguessable/public-safe status access or authenticated authorization; avoid leaking contact details |
+
+Do not expose a privileged database client in the browser. Do not assume a same-origin `/api` exists on a static host. Cross-origin API hosting needs an explicit CORS allowlist for approved origins and preflight behavior compatible with the real auth headers. CORS is not authentication.
+
+### Public exchange and lead handling
+
+Treat both `/connections` and `/leads` as internet-facing input surfaces. Apply rate limits server-side; browser throttling alone is insufficient. Validate name, phone/email, consent scope, and the actual intended action on the server. Normalize phone numbers to the agreed international representation and return actionable validation errors rather than silently changing a recipient.
+
+Capture a consent timestamp and approved copy/version, source route, and appropriate attribution under the existing service’s data policy. Do not infer consent from a typed phone number, a saved vCard, an imported contact, or scanning a card. Use idempotency or another durable duplicate-send safeguard so retries do not repeatedly message the recipient. Avoid logging personal data unnecessarily.
+
+The UI’s editable confirmation is important: parser/extraction output is a candidate, not an authoritative record. A browser-local draft or reviewed import must not be reported as a server-saved contact.
+
+### Messaging and status truthfulness
+
+Keep connection persistence and messaging states separate. A connection can be saved while a message fails; an API timeout can leave the outcome unknown. UI states must reflect the actual backend response instead of a delayed simulated success.
+
+A proposed flow is:
+
+1. Recipient reviews their details and explicitly chooses the consented action.
+2. The backend validates and persists the request, returning a durable identifier and actual connection state.
+3. The backend—not the browser—calls Twilio using protected credentials and an approved sender/message template containing the final public contact URL.
+4. The backend verifies Twilio’s status-callback signature and records provider events. Map real provider states to honest UI labels.
+5. `/connections/:id/status` exposes only the permitted status view. A callback-confirmed delivery event is required before showing **delivered**.
+
+An HTTP success, local timer, opened SMS composer, or Twilio API acceptance is not delivery evidence. Do not show **sent** without a genuine server/provider state, or **delivered** without the verified status callback. Handle rejected, failed, undelivered, pending, and unknown outcomes. Incoming SMS webhooks also belong in the existing backend with signature validation and permission-aware record association—not in the static frontend.
+
+### Extraction, storage, and imported contacts
+
+The camera/upload interface is a disconnected integration surface until Claude connects the extraction service. Validate file sizes and types, define retention, and use the existing approved storage flow; avoid public buckets for private business-card photos. Do not claim OCR completed without a real result. Let the user correct extracted fields before consented persistence.
+
+Local `.vcf` import and editable review are browser-local conveniences. Review, consent, and existing authorized persistence are separate operations. Keep demo data segregated from real records, define how local drafts can be cleared, and never present local storage as secure or backed-up storage.
+
+## Integration sequence
+
+1. **Confirm ownership and launch inputs:** owner-selected repository source synchronization, final site/contact URLs, verified social profiles, approved KDABRA URL, API base, privacy/consent copy, and existing environment ownership.
+2. **Review existing contracts:** map the proposed endpoints to RoyalSTR’s real service contract and permissions; agree on error/status schemas and attribution fields.
+3. **Wire auth:** inject the existing provider’s token getter via `configureAuth`; verify expiry, logout, unauthorized, and forbidden behavior. Replace the demo boundary only with real existing-provider auth.
+4. **Wire public submissions:** implement server rate limits, consent validation, duplicate protection, and truthful persistence acknowledgments before exposing real actions.
+5. **Wire messaging:** connect Twilio server-side, verify status callbacks/incoming webhooks, and test failures as well as successful delivery.
+6. **Wire protected workspace/storage:** use real scoped records only after authorization and existing Supabase policies are verified. Do not reuse preview data as production data.
+7. **Enable deliberately:** set `VITE_ENABLE_API=true` only after acceptance, rebuild, and deploy. Maintain an off-switch that does not misrepresent submitted outcomes.
+
+## Validation and launch evidence
+
+Frontend typechecking, unit tests with mocked transport, static prerendering, and HTTP route/404 checks passed locally. The supplied photo was also verified in the actual vCard export. See docs/VERIFICATION.md for the exact boundaries; no live integration or external hosting deployment was tested.
+
+Run `pnpm typecheck`, `pnpm test`, and `pnpm build`; inspect the emitted route HTML and perform direct HTTP route/404 checks on the chosen host. Test final QR scan destinations, vCard photo/name/phone/email/URL, local imports, malformed inputs, disabled social links, mobile camera permissions, and disconnected states. Contact details to verify are **+1 (587) 889-5723** and **Samuelwall99@outlook.com**.
+
+For future integration, test token absence/expiry, cross-user access denial, valid/invalid consent, rate-limit responses, duplicate retries, failed extraction, storage permission denial, SMS rejection, timeout/unknown outcomes, verified callback delivery, and webhook signature rejection. A static build check cannot establish backend correctness.
+
+## Artwork and portability
+
+Runtime media is local under `public/media`. The original Canva PowerPoint is retained in `originals/`; the two portrait layouts are rendered to `card-porcelain.png` and `card-steel.png` without redesign. The final export uses the source GFS Didot and Lato fonts; a native Canva PNG remains the reference for pixel-level comparison. Keep the original supplied photography unchanged in character—no generated likeness or beautification.
+
+See [docs/ASSET_PROVENANCE.md](docs/ASSET_PROVENANCE.md) for sources and fidelity notes, and [DEPLOYMENT.md](DEPLOYMENT.md) for deployment and Manus suspension boundaries. An independently hosted static frontend remains usable without Manus runtime services; currently disconnected auth/storage/SMS do not become connected by deploying it.
+
+## UI wiring details
+
+`Exchange.tsx` owns free-text entry, editable review, separate storage/SMS consent, stable retry keys, and truthful receipt labels. The approved introduction is personalized in its SMS preview and contains the resolved public contact URL; the browser never sends it to Twilio directly. Lead forms currently request no SMS and do not infer messaging activity from a lead response.
+
+`ContactTools.tsx` prepares a photo-bearing vCard locally, tries native file sharing where supported, and otherwise downloads it. A download is not evidence that a phone imported the contact. vCard import supports one v3/v4 card with a valid name and telephone; imported PHOTO is intentionally not retained.
+
+`getConnectionStatus` currently requires an authenticated token. For no-login recipient delivery refresh, Claude must add a scoped public receipt token and update this adapter; do not expose unrestricted status-by-ID reads. No automatic polling is implemented.
+
+`Workspace.tsx` remains an explicitly labeled preview even if API mode is enabled. Contact/follow-up lists stay fictional until Claude replaces them with permission-scoped adapter calls. The walkthrough save is the only wired workspace write; it checks a real session before saving the text draft. Photos stay local and no analysis is called. Adding native Supabase login, production lists, private photo uploads, reminders, and KDABRA Intelligence calls belongs to the next integration phase.
+
+## Final artwork rendering
+
+The final card rasters were re-exported after installing the exact GFS Didot and Lato font families referenced by the supplied PowerPoint. They preserve its original layout and graphics, with no new photograph or branding redesign. Runtime font installation is not required because these are static PNG assets. A native Canva PNG export remains the authoritative reference for a final pixel-level comparison.

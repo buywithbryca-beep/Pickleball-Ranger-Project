@@ -1,0 +1,73 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "pnpm build",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/buy",
+      "destination": "/buy/index"
+    },
+    {
+      "source": "/sell",
+      "destination": "/sell/index"
+    },
+    {
+      "source": "/invest",
+      "destination": "/invest/index"
+    },
+    {
+      "source": "/resources",
+      "destination": "/resources/index"
+    },
+    {
+      "source": "/short-term-rentals",
+      "destination": "/short-term-rentals/index"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index"
+    },
+    {
+      "source": "/card",
+      "destination": "/card/index"
+    },
+    {
+      "source": "/workspace",
+      "destination": "/workspace/index"
+    },
+    {
+      "source": "/workspace/walkthrough",
+      "destination": "/workspace/walkthrough/index"
+    },
+    {
+      "source": "/workspace/contacts",
+      "destination": "/workspace/contacts/index"
+    },
+    {
+      "source": "/workspace/follow-ups",
+      "destination": "/workspace/follow-ups/index"
+    },
+    {
+      "source": "/landing/buy",
+      "destination": "/landing/buy/index"
+    },
+    {
+      "source": "/landing/sell",
+      "destination": "/landing/sell/index"
+    },
+    {
+      "source": "/landing/invest",
+      "destination": "/landing/invest/index"
+    },
+    {
+      "source": "/landing/short-term-rentals",
+      "destination": "/landing/short-term-rentals/index"
+    }
+  ]
+}

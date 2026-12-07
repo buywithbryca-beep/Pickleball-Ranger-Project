@@ -1,0 +1,72 @@
+{
+  "routes": [
+    {
+      "path": "/",
+      "title": "Home"
+    },
+    {
+      "path": "/buy",
+      "title": "Buy"
+    },
+    {
+      "path": "/sell",
+      "title": "Sell"
+    },
+    {
+      "path": "/invest",
+      "title": "Invest"
+    },
+    {
+      "path": "/resources",
+      "title": "Resources"
+    },
+    {
+      "path": "/short-term-rentals",
+      "title": "Short Term Rentals"
+    },
+    {
+      "path": "/about",
+      "title": "About"
+    },
+    {
+      "path": "/contact",
+      "title": "Contact"
+    },
+    {
+      "path": "/card",
+      "title": "Card"
+    },
+    {
+      "path": "/workspace",
+      "title": "Workspace"
+    },
+    {
+      "path": "/workspace/walkthrough",
+      "title": "Workspace/Walkthrough"
+    },
+    {
+      "path": "/workspace/contacts",
+      "title": "Workspace/Contacts"
+    },
+    {
+      "path": "/workspace/follow-ups",
+      "title": "Workspace/Follow Ups"
+    },
+    {
+      "path": "/landing/buy",
+      "title": "Landing/Buy"
+    },
+    {
+      "path": "/landing/sell",
+      "title": "Landing/Sell"
+    },
+    {
+      "path": "/landing/invest",
+      "title": "Landing/Invest"
+    },
+    {
+      "path": "/landing/short-term-rentals",
+      "title": "Landing/Short Term Rentals"
+    }
+  ]
+}
