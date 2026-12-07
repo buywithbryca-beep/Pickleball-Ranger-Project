@@ -30,8 +30,8 @@ test("homepage follows supplied portrait-left hero, four services, property row 
   assert.equal((html.match(/class="reference-property"/g) || []).length, 3);
   assert.equal((html.match(/<h1/g) || []).length, 1);
   assert.ok(html.includes("reference-portrait"));
-  assert.ok(html.includes("/media/sam-website-cutout.png"));
-  assert.ok(!html.includes("/media/sam-card-portrait.webp"));
+  assert.ok(html.includes("/media/sam-card-portrait.webp"));
+  assert.ok(!html.includes("/media/sam-website-cutout.png"));
   assert.ok(html.includes("/media/hero.mp4"));
   assert.ok(html.includes("/media/hero-poster.jpg"));
   assert.ok(html.includes("Explore<br/>Properties"));
@@ -126,9 +126,10 @@ test("card, recipient and intelligence remain isolated and private tools are abs
   assert.ok(card.includes("+1 (587) 889-5723"));
 });
 
-test("website portrait uses a local transparent cutout without body-erasing CSS masks", () => {
+test("website portrait uses the original photo in a separate opaque panel with no masks or cutout", () => {
   const css = readFileSync("src/reference-website.css", "utf8");
-  assert.ok(existsSync("public/media/sam-website-cutout.png"));
+  assert.ok(existsSync("public/media/sam-card-portrait.webp"));
+  assert.ok(!existsSync("public/media/sam-website-cutout.png"));
   assert.ok(!css.includes("mask-image"));
   assert.ok(css.includes("object-fit: contain"));
 });

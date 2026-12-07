@@ -1,13 +1,9 @@
-# Website portrait: original-pixel cutout
+# Website portrait — original photographic panel
 
-The rejected hero used the grey studio portrait with broad CSS fades. The corrected hero uses a transparent silhouette with no portrait opacity masks, no grey rectangle, and no fading across Sam's body. The supplied Calgary background remains behind him. Only the homepage portrait presentation changed; the card, recipient page, workspace, layout and removed sections were not redesigned.
+The owner rejected both the soft skyline fade and the subsequent extracted silhouette. The current homepage therefore does not attempt to composite Sam into the skyline.
 
-Source: `public/media/sam-card-portrait.webp` (944×993, an existing crop of the supplied photograph). Output: `public/media/sam-website-cutout.png` (944×993 RGBA, lossless PNG). Every output RGB value matches the source exactly; the only added information is alpha transparency. No generative fill, skin/face editing, suit reconstruction or colour/lighting adjustments were performed. Originals and the card image were not overwritten.
+Desktop uses the existing original-photo crop `public/media/sam-card-portrait.webp` as a separate, opaque left-hand photo panel. The photograph retains its grey studio background and has a deliberate straight edge; the Calgary background stays visually separate behind the headline and actions. There is no alpha mask, transparency, blend mode, generative processing, recolouring, facial retouching or extraction. Mobile places the complete existing photograph in its own full-aspect-ratio panel below the copy, without overlap.
 
-The foreground was separated locally using OpenCV GrabCut with loose background/subject seeds and one-pixel alpha antialiasing. No image was sent to a service, and no API, model provider or account was added. Optional reproduction: `python3 -m pip install opencv-python-headless pillow numpy`, then `python3 scripts/prepare-website-portrait.py`. The script is not run by the build and Python is not needed by any production host. The committed static PNG is the runtime asset.
+The rejected `sam-website-cutout.png` and its OpenCV preparation script are removed from the active source. They are not shipped or referenced by the frontend. Their earlier attempt remains in Git history only. Source and standalone-card media have not changed.
 
-Railway, Render and Vercel continue to serve the same portable application. No new environment variables. Builder suspension does not affect the PNG or independently deployed frontend.
-
-Source SHA-256: `b88aa98b1d8a33ca64d252eb966a632631ea4f4488f5c3f26509ba083308dfc9`
-
-Output SHA-256: `9f860797cd6340971e25723d78798d238c38a35e4f1108e2e68b8cfdc1cd4e3c`
+All other page sections, removed sections 02/04/05, and the separate `/card`, `/connect` and `/intelligence` experiences remain unchanged. No new service, provider, backend, environment variable or account dependency. No Python or image-processing package is needed to build or host this application. The existing Railway, Render and Vercel deployment instructions still apply.

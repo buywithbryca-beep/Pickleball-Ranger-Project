@@ -159,17 +159,19 @@
 }
 .reference-portrait {
   position: absolute;
-  left: -2%;
+  left: 0;
   bottom: 0;
-  height: 97%;
-  width: 46%;
-  z-index: -1;
+  height: 100%;
+  width: 42%;
+  z-index: 0;
+  background: #575653;
+  overflow: hidden;
 }
 .reference-portrait img {
   height: 100%;
   width: 100%;
-  object-fit: contain;
-  object-position: center bottom;
+  object-fit: cover;
+  object-position: center center;
   display: block;
 }
 .reference-hero-copy {
@@ -808,8 +810,8 @@
     min-width: 230px;
   }
   .reference-portrait {
-    width: 49%;
-    left: -3%;
+    width: 42%;
+    left: 0;
     height: 100%;
   }
   .reference-services {
@@ -917,8 +919,9 @@
   }
   .reference-hero {
     height: auto;
-    min-height: 715px;
-    padding-bottom: 0;
+    min-height: 0;
+    padding-bottom: 28px;
+    gap: 28px;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
@@ -977,10 +980,18 @@
     flex-shrink: 0;
   }
   .reference-portrait {
-    left: -1%;
-    bottom: 0;
-    height: 355px;
-    width: 82%;
+    position: relative;
+    order: 1;
+    left: auto;
+    bottom: auto;
+    height: auto;
+    width: 88%;
+    margin: 0 auto;
+    aspect-ratio: 944 / 993;
+    flex: none;
+  }
+  .reference-portrait img {
+    object-fit: contain;
   }
   .reference-hero-wash {
     background: linear-gradient(
@@ -1163,13 +1174,6 @@
   }
   .reference-button.outlined svg {
     width: 16px;
-  }
-  .reference-hero {
-    min-height: 695px;
-  }
-  .reference-portrait {
-    height: 340px;
-    width: 88%;
   }
   .reference-service {
     padding-left: 10px;
